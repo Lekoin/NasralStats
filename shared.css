@@ -224,8 +224,8 @@ footer code { background:#203139; border:1px solid #3b4c53; border-radius:6px; p
 .split div b.red { color:var(--accent); }
 .split div span { font-size:12.5px; color:var(--dim); }
 .stack { display:flex; height:10px; border-radius:5px; overflow:hidden; background:#203139; margin-bottom:16px; }
-.stack i { display:block; height:100%; background:#8fb88f; }
-.stack i.red { background:var(--accent); }
+.stack i { display:block; height:100%; background:#4fb3a8; }
+.stack i.red { background:#d9f27e; }
 .gametable { border-top:1px solid var(--line); }
 .gamerow { display:grid; grid-template-columns:1fr 110px 52px; column-gap:12px; padding:10px 0; border-bottom:1px solid rgba(45,61,68,.6); font-size:14.5px; }
 .gamerow span { color:var(--soft); }
