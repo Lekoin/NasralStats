@@ -1,6 +1,18 @@
 (function () {
   var PEOPLE = window.PEOPLE || [];
 
+  // дата последнего сбора данных из window.SNAP (data.js)
+  var SNAP = window.SNAP || {};
+  var snapBlock = document.querySelector(".top-date");
+  if (snapBlock && SNAP.date) {
+    snapBlock.textContent = SNAP.label + " · день " + SNAP.day + " · снимок " + SNAP.date;
+  }
+  document.querySelectorAll(".dsub").forEach(function (el) {
+    if (SNAP.date && el.textContent.indexOf("снимок") >= 0) {
+      el.textContent = el.textContent.replace(/снимок [\d.]+/, "снимок " + SNAP.date);
+    }
+  });
+
   var fmt = function (n) { return Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " "); };
   var fdec = function (n, d) { return Number(n).toFixed(d === undefined ? 1 : d).replace(".", ","); };
 
