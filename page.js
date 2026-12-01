@@ -57,7 +57,7 @@
   // Рейтинг по сумме (сортировка)
   var rankBody = document.getElementById("rank-body");
   var rankState = { key: "total", desc: true };
-  var COLS = ["name", "total", "auction", "poloski", "viewers", "hours", "share"];
+  var COLS = ["name", "total", "share", "auction", "poloski", "viewers", "hours"];
 
   function headerCells() {
     var out = [];
@@ -82,11 +82,11 @@
   function renderRank() {
     if (!rankBody) return;
     var key = rankState.key;
-    var desc = rankState.desc;
     var list = PEOPLE.slice().sort(function (a, b) {
-      var va = valueOf(a, key), vb = valueOf(b, key);
-      if (va === vb) return 0;
-      var cmp = va < vb ? -1 : 1;
+      var va = valueOf(a, key);
+      var vb = valueOf(b, key);
+      if (va === vb) return (placeAll[a.name] || 0) - (placeAll[b.name] || 0);
+      var cmp = (va < vb) ? -1 : 1;
       return desc ? -cmp : cmp;
     });
     var maxTotal = 0;
