@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NASRAL 2026 · Донаты — статистика</title>
+<link rel="stylesheet" href="shared.css?v=23">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">NASRAL <span>2026</span> · Донаты</a>
+    <nav>
+      <a href="#cost">Стоимость зрителей</a>
+      <a href="#rank">Рейтинг по сумме</a>
+      <a href="#players">Участники</a>
+    </nav>
+    <div class="top-date">1 декабря · день 2 · снимок 01.12.2026</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Статистика <span>донатов</span></h1>
+    <p>Суммы, аукционы и полоски — из таблицы донатов, средний онлайн и часы эфира — из сбора
+       streamerstats. В рейтинге клик по заголовку столбца сортирует таблицу, по умолчанию — по сумме донатов.
+       У каждого участника есть своя страница с разбором цифр.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="label">Всего собрано</div><div class="value" id="kpi-sum">—</div><div class="sub" id="kpi-sum-sub"></div></div>
+      <div class="kpi"><div class="label">Среднее на участника</div><div class="value" id="kpi-mean">—</div><div class="sub" id="kpi-mean-sub"></div></div>
+      <div class="kpi"><div class="label">Лидер</div><div class="value" id="kpi-leader">—</div><div class="sub" id="kpi-leader-sub"></div></div>
+      <div class="kpi red"><div class="label">Максимум ₽ за час зрителя</div><div class="value" id="kpi-max">—</div><div class="sub" id="kpi-max-sub"></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="cost">
+  <div class="wrap">
+    <h2>Стоимость <span class="accent">зрителей</span></h2>
+    <p class="lead">Донаты делим на число зрителей и часы эфира — получаем, сколько рублей приносит один зритель за час просмотра.
+       Чем выше, тем «дороже» аудитория.</p>
+    <table class="rank rank-cost">
+      <thead><tr><th>№</th><th>Участник</th><th>₽ за час зрителя</th><th class="r">Донаты</th><th class="r">Часов просмотра</th></tr></thead>
+      <tbody id="cost-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="rank">
+  <div class="wrap">
+    <h2>Рейтинг <span class="accent">по сумме</span></h2>
+    <p class="lead">Общая сумма донатов, из чего она сложилась и насколько это конвертируется в зрителей и часы.
+       Клик по заголовку — сортировка по столбцу, повторный клик — в обратную сторону.</p>
+    <table class="rank rank-rank">
+      <thead><tr><th>№</th><th>Участник</th><th>Доля</th><th class="r">Аукцион</th><th class="r">Полоски</th><th class="r">Зрители</th><th class="r">Часы</th><th class="r">Сумма</th></tr></thead>
+      <tbody id="rank-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="players">
+  <div class="wrap">
+    <h2>Участники</h2>
+    <p class="lead">Карточка каждого участника — ссылка на его страницу с местами, сравнением с лидером и средним.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Источник сумм: Google Таблица · Онлайн: Twitch — SullyGnome, Kick — StreamerStats (сбор streamerstats.com).<br>
+    Данные страницы генерируются скриптом <code>site.cjs</code>.
+  </div>
+</footer>
+
+<script src="data.js?v=11"></script>
+<script src="page.js?v=19"></script>
+</body>
+</html>
