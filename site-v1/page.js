@@ -73,6 +73,12 @@
     return Number(p[key]) || 0;
   }
 
+  // номер места всегда по сумме донатов: 1, 2, 3 — сверху вниз
+  var placeAll = {};
+  PEOPLE.slice()
+    .sort(function (a, b) { return b.total - a.total; })
+    .forEach(function (p, i) { placeAll[p.name] = i + 1; });
+
   function renderRank() {
     if (!rankBody) return;
     var key = rankState.key;
@@ -88,8 +94,9 @@
     var html = "";
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
-      html += '<tr class="' + (i < 3 ? "m" + (i + 1) : "") + '">' +
-        '<td class="num">' + (i + 1) + '</td>' +
+      var placeNo = placeAll[p.name] || (i + 1);
+      html += '<tr class="' + (placeNo <= 3 ? "m" + placeNo : "") + '">' +
+        '<td class="num">' + placeNo + '</td>' +
         '<td class="who"><a href="streamer/' + p.file + '.html">' + p.name + '</a>' +
           '<span class="sub">' + fmt(p.total) + ' ₽ · ' + fmt(p.total / (p.viewers || 1)) + ' ₽ на зрителя</span></td>' +
         '<td class="barcell"><span class="bar teal" style="width:180px"><i style="width:' + Math.max((p.total / maxTotal) * 100, 1) + '%"></i></span>' +
