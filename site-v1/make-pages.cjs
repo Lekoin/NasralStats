@@ -5,6 +5,8 @@ const SITE = __dirname;
 const DATA = JSON.parse(fs.readFileSync(path.join(SITE, "data.json"), "utf8"));
 const PEOPLE = DATA.PEOPLE;
 const TOTALS = DATA.totals;
+const SNAP = DATA.snap || { date: "01.12.2026", label: "1 декабря", day: 2 };
+const SNAP_STR = SNAP.label + " · день " + SNAP.day + " · снимок " + SNAP.date;
 
 const fmt = (n) => Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " ");
 const fdec = (n, d = 1) => Number(n).toFixed(d).replace(".", ",");
@@ -48,7 +50,7 @@ function shell({ title, head, body, extra }) {
       <a href="${head}index.html#rank">Рейтинг по сумме</a>
       <a href="${head}index.html#players">Участники</a>
     </nav>
-    <div class="top-date">1 декабря · день 2 · снимок 01.12.2026</div>
+    <div class="top-date">${SNAP_STR}</div>
   </div>
 </header>
 ${body}
@@ -104,7 +106,7 @@ function personPage(p) {
     <div>
       <div class="dpos">${rank}-е место по сумме${cRank ? " · " + cRank + "-е по ₽ за час зрителя" : ""}</div>
       <h1><span class="hash">#${rank}</span>${esc(p.name)}<i class="suffix">: вся статистика</i></h1>
-      <div class="dsub">снимок 01.12.2026 · ${PEOPLE.length} участников</div>
+      <div class="dsub">снимок ${SNAP.date} · ${PEOPLE.length} участников</div>
     </div>
     <div class="dnav">
       <a href="../index.html#rank" class="navbtn">Рейтинг</a>

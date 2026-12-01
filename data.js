@@ -17,4 +17,4 @@ window.PEOPLE = [
 ];
 window.TOTALS = {"totalAll":3063625.89,"auctionAll":2259125.92,"poloskiAll":804500,"mean":204241.73,"median":218556.61};
 window.COST_SLIDE = "01-стоимость-зрителей";
-window.SNAP = { date: "02.12.2026", label: "2 декабря", day: 2 };
+window.SNAP = { date: "02.12.2026", label: "2 декабря", day: 3 };

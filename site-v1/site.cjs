@@ -60,7 +60,17 @@ async function main() {
     if (f) { p.file = f; used.add(f); } else { p.file = costFile; }
   }
 
-  fs.writeFileSync(path.join(SITE, "data.json"), JSON.stringify({ PEOPLE, totals }, null, 2), "utf8");
+  const todayJson = new Date();
+  const MONTHS_JSON = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  const dnumJson = (x) => String(x).padStart(2, "0");
+  const snapDateJson = dnumJson(todayJson.getDate()) + "." + dnumJson(todayJson.getMonth() + 1) + "." + todayJson.getFullYear();
+  let snapDayJson = 1;
+  if (cfg["начало_ивента"]) {
+    const st = new Date(cfg["начало_ивента"] + "T00:00:00");
+    snapDayJson = Math.max(1, Math.floor((new Date(todayJson.getFullYear(), todayJson.getMonth(), todayJson.getDate()) - new Date(st.getFullYear(), st.getMonth(), st.getDate())) / 86400000) + 1);
+  }
+  const snapJson = { date: snapDateJson, label: todayJson.getDate() + " " + MONTHS_JSON[todayJson.getMonth()], day: snapDayJson };
+  fs.writeFileSync(path.join(SITE, "data.json"), JSON.stringify({ PEOPLE, totals, snap: snapJson }, null, 2), "utf8");
 
   const rows = PEOPLE.map((p) =>
     "  { name:" + JSON.stringify(p.name) +
@@ -78,9 +88,21 @@ async function main() {
     ", games:" + JSON.stringify(p.games) +
     ", file:" + JSON.stringify(p.file) + " }"
   );
+  const today = new Date();
+  const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  const dnum = (x) => String(x).padStart(2, "0");
+  const snapDate = dnum(today.getDate()) + "." + dnum(today.getMonth() + 1) + "." + today.getFullYear();
+  let snapDay = 1;
+  if (cfg["начало_ивента"]) {
+    const start = new Date(cfg["начало_ивента"] + "T00:00:00");
+    const diff = Math.floor((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - new Date(start.getFullYear(), start.getMonth(), start.getDate())) / 86400000);
+    snapDay = Math.max(1, diff + 1);
+  }
+  const snapLabel = today.getDate() + " " + MONTHS[today.getMonth()];
   const dataJs = "window.PEOPLE = [\n" + rows.join(",\n") + "\n];\n" +
     "window.TOTALS = " + JSON.stringify(totals) + ";\n" +
-    "window.COST_SLIDE = " + JSON.stringify(costFile) + ";\n";
+    "window.COST_SLIDE = " + JSON.stringify(costFile) + ";\n" +
+    "window.SNAP = { date: " + JSON.stringify(snapDate) + ", label: " + JSON.stringify(snapLabel) + ", day: " + snapDay + " };\n";
   fs.writeFileSync(path.join(SITE, "data.js"), dataJs, "utf8");
 
   console.log("итого по таблице: " + fmt(totals.totalAll) + " ₽, участников: " + PEOPLE.length);
