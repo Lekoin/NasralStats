@@ -1,0 +1,105 @@
+const fs = require("fs");
+const path = require("path");
+
+const SITE = __dirname;
+const CUR = path.join(SITE, "..", "lib", "data.cjs");
+const data = require(CUR);
+
+const fmt = (n) => Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " ");
+const fdec = (n, d = 2) => Number(n).toFixed(d).replace(".", ",");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+async function main() {
+  const cfg = JSON.parse(fs.readFileSync(path.join(SITE, "..", "настройки.json"), "utf8").replace(/^\uFEFF/, ""));
+  const model = await data.build(cfg, path.join(SITE, ".."), () => {});
+  const slidesDir = process.argv[2] ? path.resolve(process.argv[2]) : null;
+
+  const PEOPLE = model.byTotal.map((p) => ({
+    name: p.name,
+    total: round2(p.total),
+    auction: round2(p.auction),
+    poloski: round2(p.poloski),
+    viewers: p.viewers,
+    hours: p.hours,
+    rate: p.perViewerHour === null ? null : round2(p.perViewerHour),
+    perHour: p.perHour === null ? null : round2(p.perHour),
+    games: p.games.map((g) => ({
+      title: g.title.replace(/[\u200b\u200c\u200d\ufeff]/g, "").trim(),
+      auction: round2(g.auction),
+      poloski: round2(g.poloski),
+    })),
+    rankTotal: p.rankTotal,
+    rankAuction: p.rankAuction,
+    rankPoloski: p.rankPoloski,
+    file: null,
+  }));
+
+  const totals = {
+    totalAll: round2(model.totalAll),
+    auctionAll: round2(model.auctionAll),
+    poloskiAll: round2(model.poloskiAll),
+    mean: round2(model.mean),
+    median: round2(model.median),
+  };
+
+  const viewerRanks = [...PEOPLE].sort((a, b) => b.viewers - a.viewers);
+  viewerRanks.forEach((p, i) => (p.rankViewers = i + 1));
+
+  const files = slidesDir
+    ? fs.readdirSync(slidesDir).filter((f) => /^\d\d-.*\.png$/.test(f)).map((f) => f.replace(/\.png$/, ""))
+    : fs.readdirSync(path.join(SITE, "img")).filter((f) => /^\d\d-.*\.png$/.test(f)).map((f) => f.replace(/\.png$/, ""));
+  const costFile = files.find((f) => /^01-/.test(f)) || "01-стоимость-зрителей";
+  const bySuffix = new Map(files.filter((f) => !/^01-/.test(f)).map((f) => [f.replace(/^\d\d-/, ""), f]));
+  const used = new Set([costFile]);
+  for (const p of PEOPLE) {
+    const f = bySuffix.get(p.name);
+    if (f) { p.file = f; used.add(f); } else { p.file = costFile; }
+  }
+
+  fs.writeFileSync(path.join(SITE, "data.json"), JSON.stringify({ PEOPLE, totals }, null, 2), "utf8");
+
+  const rows = PEOPLE.map((p) =>
+    "  { name:" + JSON.stringify(p.name) +
+    ", total:" + p.total +
+    ", auction:" + p.auction +
+    ", poloski:" + p.poloski +
+    ", viewers:" + p.viewers +
+    ", hours:" + p.hours +
+    ", rate:" + (p.rate === null ? "null" : p.rate) +
+    ", perHour:" + (p.perHour === null ? "null" : p.perHour) +
+    ", rankTotal:" + p.rankTotal +
+    ", rankAuction:" + p.rankAuction +
+    ", rankPoloski:" + p.rankPoloski +
+    ", rankViewers:" + p.rankViewers +
+    ", games:" + JSON.stringify(p.games) +
+    ", file:" + JSON.stringify(p.file) + " }"
+  );
+  const dataJs = "window.PEOPLE = [\n" + rows.join(",\n") + "\n];\n" +
+    "window.TOTALS = " + JSON.stringify(totals) + ";\n" +
+    "window.COST_SLIDE = " + JSON.stringify(costFile) + ";\n";
+  fs.writeFileSync(path.join(SITE, "data.js"), dataJs, "utf8");
+
+  console.log("итого по таблице: " + fmt(totals.totalAll) + " ₽, участников: " + PEOPLE.length);
+
+  if (slidesDir) {
+    const imgDir = path.join(SITE, "img");
+    fs.mkdirSync(imgDir, { recursive: true });
+    for (const f of files) fs.copyFileSync(path.join(slidesDir, f + ".png"), path.join(imgDir, f + ".png"));
+  }
+
+  require("child_process").execFileSync(
+    path.join(SITE, "..", "vendor", "node.exe"),
+    [path.join(SITE, "make-pages.cjs")],
+    { stdio: "inherit", cwd: SITE }
+  );
+
+  const orphans = files.filter((f) => !used.has(f));
+  console.log("слайдов в img: " + files.length + ", стримеров: " + PEOPLE.length);
+  if (orphans.length) console.log("не привязаны к стримеру: " + orphans.join(", "));
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

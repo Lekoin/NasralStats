@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Maddyson: вся статистика</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; }
+  body { background:#0A0E13; color:#E6EDF3; overflow:hidden;
+    font-family:"Segoe UI","Inter",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+  .slide { position:relative; width:1920px; height:1080px; padding:44px 92px 30px; display:flex; flex-direction:column; overflow:hidden; }
+  .glow { position:absolute; width:1050px; height:1050px; border-radius:50%;
+    background:radial-gradient(circle, rgba(45,212,191,.12), rgba(45,212,191,0) 62%); right:-340px; top:-430px; pointer-events:none; }
+  .glow2 { position:absolute; width:900px; height:900px; border-radius:50%;
+    background:radial-gradient(circle, rgba(239,68,68,.10), rgba(239,68,68,0) 65%); left:-320px; bottom:-430px; pointer-events:none; }
+  header { display:flex; justify-content:space-between; align-items:baseline; font-size:18px;
+    letter-spacing:.2em; text-transform:uppercase; color:#5B6B7C; border-bottom:1px solid #16202B; padding-bottom:12px; }
+  header .right { color:#3F4C5C; }
+  footer { margin-top:auto; padding-top:12px; font-size:16px; color:#42505F; }
+
+    .titlebar { display:flex; align-items:center; justify-content:space-between; margin:12px 0 14px; }
+    h1 { font-size:44px; line-height:1; font-weight:800; letter-spacing:-.025em; color:#F8FAFC; }
+    h1 .accent { color:#EF4444; }
+    .sub { font-size:18px; color:#5B6B7C; text-align:right; line-height:1.35; }
+    .sub b { color:#8FA3B8; font-weight:600; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .kpi { background:#0F1720; border:1px solid #1B2733; border-radius:12px; padding:12px 20px 14px; position:relative; overflow:hidden; }
+    .kpi::after { content:""; position:absolute; left:0; top:0; width:3px; height:100%; background:#2E6A87; }
+    .kpi.hot::after { background:#EF4444; }
+    .klabel { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#5B6B7C; }
+    .kval { font-size:40px; font-weight:800; letter-spacing:-.03em; color:#fff; margin-top:2px; display:flex; align-items:baseline; gap:8px; line-height:1.1; }
+    .kval span { font-size:23px; color:#7E93A8; font-weight:600; }
+    .kpi.hot .kval { color:#EF4444; }
+    .ksub { font-size:15px; color:#7E93A8; margin-top:2px; }
+    main { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; margin-top:16px; min-height:0; }
+    .panel { background:#0C141B; border:1px solid #182430; border-radius:12px; padding:14px 22px; display:flex; flex-direction:column; justify-content:center; gap:10px; min-height:0; overflow:hidden; }
+    .panel > div { min-height:0; }
+    .ptitle { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#54657A; }
+    .ptitle.sub { margin:10px 0 6px; }
+    .rankrow { display:grid; grid-template-columns:112px 116px 1fr 240px; align-items:center; gap:14px; height:40px; }
+    .rk-label { font-size:18px; color:#93A4B7; }
+    .rk-place { display:flex; align-items:baseline; gap:5px; }
+    .rk-place b { font-size:29px; font-weight:800; color:#EF4444; }
+    .rk-place i { font-style:normal; font-size:16px; color:#5B6B7C; }
+    .rk-track { height:8px; background:#121A23; border-radius:4px; overflow:hidden; }
+    .rk-fill { height:100%; background:linear-gradient(90deg,#1C3A4E,#2E6A87); }
+    .rk-note { font-size:14px; color:#6E8197; text-align:right; white-space:nowrap; }
+    .note-row { font-size:13px; color:#6E8197; text-align:right; margin-top:2px; }
+    .note-row b { color:#EF4444; }
+    .cmprow { display:grid; grid-template-columns:206px 128px 1fr 58px; align-items:center; gap:12px; height:32px; }
+    .cmp-name { font-size:17px; color:#93A4B7; }
+    .cmp-val { font-size:17px; color:#C7D4E1; text-align:right; }
+    .cmp-track { height:8px; background:#121A23; border-radius:4px; overflow:hidden; }
+    .cmp-fill { height:100%; background:linear-gradient(90deg,#1C3A4E,#2E6A87); }
+    .cmp-ratio { font-size:15px; color:#5B6B7C; text-align:right; }
+    .cmprow.me .cmp-name, .cmprow.me .cmp-val { color:#EF4444; font-weight:700; }
+    .cmprow.me .cmp-fill { background:linear-gradient(90deg,#991B1B,#EF4444); }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:4px 0 10px; }
+    .snum { font-size:32px; font-weight:800; color:#fff; display:flex; align-items:baseline; gap:7px; line-height:1.05; }
+    .snum span { font-size:20px; color:#7E93A8; }
+    .snum.hot { color:#EF4444; }
+    .slbl { font-size:14px; color:#7E93A8; margin-top:3px; }
+    .stack { display:flex; height:10px; border-radius:5px; overflow:hidden; background:#121A23; }
+    .stack .sa { background:linear-gradient(90deg,#1C3A4E,#2E6A87); }
+    .stack .sp { background:linear-gradient(90deg,#991B1B,#EF4444); }
+    .gamerow { display:grid; grid-template-columns:1fr 124px 48px; align-items:center; gap:14px; height:24px; }
+    .g-name { font-size:16px; color:#DCE6F0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .g-val { font-size:16px; color:#fff; font-weight:600; text-align:right; }
+    .g-pct { font-size:14px; color:#5B6B7C; text-align:right; }
+    .gavg { font-size:13px; color:#6E8197; margin-top:3px; }
+    .nearrow { display:grid; grid-template-columns:32px 1fr 110px; align-items:center; gap:10px; height:25px; font-size:16px; color:#C7D4E1; }
+    .nrank { font-size:14px; color:#5B6B7C; }
+    .nname { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .nsum { text-align:right; }
+    .nearrow.me .nrank, .nearrow.me .nname, .nearrow.me .nsum { color:#EF4444; font-weight:700; }
+    .viewers { margin-top:16px; background:#0C141B; border:1px solid #182430; border-radius:12px; padding:10px 22px 12px; }
+    .vhead { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px; }
+    .vtitle { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#54657A; }
+    .vtitle b { color:#8FA3B8; letter-spacing:0; text-transform:none; font-size:14px; font-weight:500; margin-left:10px; }
+    .vnote { font-size:12px; color:#4C5C6D; }
+    .vgrid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:0 38px; }
+    .vrow { display:grid; grid-template-columns:20px 1fr 68px 66px; align-items:center; gap:8px; height:25px; font-size:15px; }
+    .vrank { font-size:12px; color:#41505F; }
+    .vname { color:#C7D4E1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vpp { text-align:right; font-weight:700; color:#fff; }
+    .vav { text-align:right; font-size:12px; color:#5B6B7C; }
+    .vrow.me .vname, .vrow.me .vpp { font-weight:700; color:#EF4444; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="glow"></div>
+  <div class="glow2"></div>
+  <header>
+    <div>NASRAL 2026 · Донаты</div>
+    <div class="right">1 декабря · день 2</div>
+  </header>
+  
+  <div class="titlebar">
+    <h1>Maddyson: <span class="accent">вся статистика</span></h1>
+    <div class="sub">Снимок <b>01.12.2026</b><br>15 участников</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="klabel">Всего собрано</div><div class="kval">306 855<span>₽</span></div>
+      <div class="ksub">11,9% от всех донатов</div></div>
+    <div class="kpi"><div class="klabel">Аукцион</div><div class="kval">255 855<span>₽</span></div>
+      <div class="ksub">83% его суммы</div></div>
+    <div class="kpi hot"><div class="klabel">Полоски</div><div class="kval">51 000<span>₽</span></div>
+      <div class="ksub">17% его суммы</div></div>
+    <div class="kpi"><div class="klabel">₽ за час</div><div class="kval">17 635<span>₽</span></div>
+      <div class="ksub">17,4 часа в эфире</div></div>
+  </div>
+  <main>
+    <div class="panel">
+      <div class="ptitle">Положение в таблице</div>
+      <div>
+        
+    <div class="rankrow">
+      <div class="rk-label">По сумме</div>
+      <div class="rk-place"><b>2</b><i>/ 15</i></div>
+      <div class="rk-track"><div class="rk-fill" style="width:66.4430858005089%"></div></div>
+      <div class="rk-note">лидер: 461 831 ₽</div>
+    </div>
+        
+    <div class="rankrow">
+      <div class="rk-label">По аукциону</div>
+      <div class="rk-place"><b>2</b><i>/ 15</i></div>
+      <div class="rk-track"><div class="rk-fill" style="width:61.234035487326445%"></div></div>
+      <div class="rk-note">лучший: 417 831 ₽</div>
+    </div>
+        
+    <div class="rankrow">
+      <div class="rk-label">По полоскам</div>
+      <div class="rk-place"><b>4</b><i>/ 15</i></div>
+      <div class="rk-track"><div class="rk-fill" style="width:65.38461538461539%"></div></div>
+      <div class="rk-note">лучший: 78 000 ₽</div>
+    </div>
+        <div class="note-row">Dunduk ещё не стримил(и) — <b>0 ₽</b> по аукционам</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <div class="ptitle">Из чего сложилась сумма</div>
+        <div class="split">
+          <div><div class="snum">255 855<span>₽</span></div><div class="slbl">аукцион · 83%</div></div>
+          <div><div class="snum hot">51 000<span>₽</span></div><div class="slbl">полоски · 17%</div></div>
+        </div>
+        <div class="stack"><div class="sa" style="width:83%"></div><div class="sp" style="width:17%"></div></div>
+      </div>
+      <div>
+        <div class="ptitle sub">Аукционы по играм</div>
+        <div class="gamerow"><div class="g-name">Blasphemous</div>
+          <div class="g-val">130 102 ₽</div>
+          <div class="g-pct">51%</div></div><div class="gamerow"><div class="g-name">Dawg Game​</div>
+          <div class="g-val">125 753 ₽</div>
+          <div class="g-pct">49%</div></div>
+        
+        <div class="gavg">2 аукциона · в среднем 127 928 ₽</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">На фоне остальных</div>
+      <div>
+        
+    <div class="cmprow">
+      <div class="cmp-name">Лидер · Dawgonosik</div>
+      <div class="cmp-val">461 831 ₽</div>
+      <div class="cmp-track"><div class="cmp-fill" style="width:100%"></div></div>
+      <div class="cmp-ratio">×1,5</div>
+    </div>
+        
+    <div class="cmprow">
+      <div class="cmp-name">Среднее на участника</div>
+      <div class="cmp-val">171 534 ₽</div>
+      <div class="cmp-track"><div class="cmp-fill" style="width:37.14208611319876%"></div></div>
+      <div class="cmp-ratio">÷1,8</div>
+    </div>
+        
+    <div class="cmprow">
+      <div class="cmp-name">Медиана</div>
+      <div class="cmp-val">155 162 ₽</div>
+      <div class="cmp-track"><div class="cmp-fill" style="width:33.59717997526413%"></div></div>
+      <div class="cmp-ratio">÷2,0</div>
+    </div>
+        
+    <div class="cmprow me">
+      <div class="cmp-name">Maddyson</div>
+      <div class="cmp-val">306 855 ₽</div>
+      <div class="cmp-track"><div class="cmp-fill" style="width:66.4430858005089%"></div></div>
+      <div class="cmp-ratio">×1,0</div>
+    </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">Рядом в таблице</div>
+      <div>
+        <div class="nearrow">
+          <div class="nrank">1</div>
+          <div class="nname">Dawgonosik</div>
+          <div class="nsum">461 831 ₽</div></div><div class="nearrow me">
+          <div class="nrank">2</div>
+          <div class="nname">Maddyson</div>
+          <div class="nsum">306 855 ₽</div></div><div class="nearrow">
+          <div class="nrank">3</div>
+          <div class="nname">melharucos</div>
+          <div class="nsum">260 412 ₽</div></div><div class="nearrow">
+          <div class="nrank">4</div>
+          <div class="nname">Praden</div>
+          <div class="nsum">236 684 ₽</div></div><div class="nearrow">
+          <div class="nrank">5</div>
+          <div class="nname">KarmikKoala</div>
+          <div class="nsum">201 057 ₽</div></div>
+        <div class="gavg">до 1-го места не хватает 154 976 ₽</div>
+      </div>
+    </div>
+  </main>
+  <div class="viewers">
+    <div class="vhead">
+      <div class="vtitle">Стоимость зрителя <b>донаты ÷ (средний онлайн × часы эфира)</b></div>
+      <div class="vnote">Twitch — SullyGnome · Kick — StreamerStats</div>
+    </div>
+    <div class="vgrid3">
+      <div><div class="vrow">
+      <div class="vrank">1</div><div class="vname">Dawgonosik</div>
+      <div class="vpp">8,03 ₽</div><div class="vav">4 640</div></div><div class="vrow">
+      <div class="vrank">2</div><div class="vname">Praden</div>
+      <div class="vpp">7,68 ₽</div><div class="vav">1 674</div></div><div class="vrow">
+      <div class="vrank">3</div><div class="vname">ViktorZu</div>
+      <div class="vpp">7,34 ₽</div><div class="vav">905</div></div><div class="vrow">
+      <div class="vrank">4</div><div class="vname">Charmy_Games</div>
+      <div class="vpp">6,60 ₽</div><div class="vav">1 322</div></div><div class="vrow">
+      <div class="vrank">5</div><div class="vname">AlinaRinRin</div>
+      <div class="vpp">5,52 ₽</div><div class="vav">2 425</div></div></div>
+      <div><div class="vrow">
+      <div class="vrank">6</div><div class="vname">KarmikKoala</div>
+      <div class="vpp">4,89 ₽</div><div class="vav">2 740</div></div><div class="vrow">
+      <div class="vrank">7</div><div class="vname">Arrowwoods</div>
+      <div class="vpp">3,42 ₽</div><div class="vav">3 127</div></div><div class="vrow">
+      <div class="vrank">8</div><div class="vname">VJLinktopgamer</div>
+      <div class="vpp">2,97 ₽</div><div class="vav">2 270</div></div><div class="vrow">
+      <div class="vrank">9</div><div class="vname">OZON689GAMES3</div>
+      <div class="vpp">2,68 ₽</div><div class="vav">1 593</div></div><div class="vrow">
+      <div class="vrank">10</div><div class="vname">GLADVALAKAS</div>
+      <div class="vpp">2,22 ₽</div><div class="vav">4 327</div></div></div>
+      <div><div class="vrow">
+      <div class="vrank">11</div><div class="vname">nenormova</div>
+      <div class="vpp">2,17 ₽</div><div class="vav">2 124</div></div><div class="vrow">
+      <div class="vrank">12</div><div class="vname">Lasqa</div>
+      <div class="vpp">1,77 ₽</div><div class="vav">1 556</div></div><div class="vrow">
+      <div class="vrank">13</div><div class="vname">melharucos</div>
+      <div class="vpp">1,60 ₽</div><div class="vav">6 710</div></div><div class="vrow me">
+      <div class="vrank">14</div><div class="vname">Maddyson</div>
+      <div class="vpp">0,73 ₽</div><div class="vav">24 000</div></div><div class="vrow"><div class="vrank">15</div><div class="vname"></div><div class="vpp"></div><div class="vav"></div></div></div>
+    </div>
+  </div>
+  <footer>Снимок 01.12.2026 · онлайн: Twitch — SullyGnome, Kick — StreamerStats</footer>
+</div>
+</body>
+</html>

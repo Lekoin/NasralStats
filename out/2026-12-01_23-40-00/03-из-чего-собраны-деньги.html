@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Из чего собраны деньги</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; }
+  body { background:#0A0E13; color:#E6EDF3; overflow:hidden;
+    font-family:"Segoe UI","Inter",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+  .slide { position:relative; width:1920px; height:1080px; padding:44px 92px 30px; display:flex; flex-direction:column; overflow:hidden; }
+  .glow { position:absolute; width:1050px; height:1050px; border-radius:50%;
+    background:radial-gradient(circle, rgba(45,212,191,.12), rgba(45,212,191,0) 62%); right:-340px; top:-430px; pointer-events:none; }
+  .glow2 { position:absolute; width:900px; height:900px; border-radius:50%;
+    background:radial-gradient(circle, rgba(239,68,68,.10), rgba(239,68,68,0) 65%); left:-320px; bottom:-430px; pointer-events:none; }
+  header { display:flex; justify-content:space-between; align-items:baseline; font-size:18px;
+    letter-spacing:.2em; text-transform:uppercase; color:#5B6B7C; border-bottom:1px solid #16202B; padding-bottom:12px; }
+  header .right { color:#3F4C5C; }
+  footer { margin-top:auto; padding-top:12px; font-size:16px; color:#42505F; }
+
+    .titlebar { display:flex; align-items:flex-end; justify-content:space-between; margin:14px 0 12px; }
+    h1 { font-size:46px; line-height:1; font-weight:800; letter-spacing:-.025em; color:#F8FAFC; }
+    h1 .accent { color:#EF4444; }
+    .sub { font-size:17px; color:#5B6B7C; text-align:right; line-height:1.4; }
+    .legend { display:flex; gap:22px; font-size:16px; color:#8FA3B8; margin-bottom:6px; }
+    .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+    .legend .a { background:#2E6A87; } .legend .p { background:#EF4444; }
+    .thead { display:grid; grid-template-columns:40px 250px 1fr 140px 78px; gap:16px; align-items:center;
+      height:30px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#4C5C6D; border-bottom:1px solid #1B2733; }
+    .thead .sum, .thead .pp { text-align:right; }
+    .rows { display:flex; flex-direction:column; }
+    .row { display:grid; grid-template-columns:40px 250px 1fr 140px 78px; gap:16px; align-items:center;
+      height:50px; border-bottom:1px solid #10171F; }
+    .num { font-size:16px; color:#5B6B7C; font-weight:700; }
+    .name { font-size:19px; color:#F1F6FB; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .seg { display:flex; height:12px; border-radius:6px; overflow:hidden; background:#121A23; }
+    .seg .a { background:linear-gradient(90deg,#1C3A4E,#2E6A87); }
+    .seg .p { background:linear-gradient(90deg,#991B1B,#EF4444); }
+    .sum { text-align:right; font-size:18px; font-weight:700; color:#fff; }
+    .pp { text-align:right; font-size:15px; color:#5B6B7C; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="glow"></div>
+  <div class="glow2"></div>
+  <header>
+    <div>NASRAL 2026 · Донаты</div>
+    <div class="right">1 декабря · день 2</div>
+  </header>
+  
+  <div class="titlebar">
+    <h1>Из чего <span class="accent">собраны деньги</span></h1>
+    <div class="sub">Снимок <b>01.12.2026</b><br>длина полоски — сумма, цвет — откуда она</div>
+  </div>
+  <div class="legend"><span><i class="a"></i>аукционы</span><span><i class="p"></i>полоски</span></div>
+  <div class="thead"><div>№</div><div>Участник</div><div></div><div class="sum">всего</div><div class="pp">полоски</div></div>
+  <div class="rows"><div class="row">
+      <div class="num">1</div>
+      <div class="name">Dawgonosik</div>
+      <div class="seg"><div class="a" style="width:90.47271600690824%"></div><div class="p" style="width:9.527283993091757%"></div></div>
+      <div class="sum">461 831 ₽</div>
+      <div class="pp">10%</div>
+    </div><div class="row">
+      <div class="num">2</div>
+      <div class="name">Maddyson</div>
+      <div class="seg"><div class="a" style="width:55.40009502601826%"></div><div class="p" style="width:11.042990774490633%"></div></div>
+      <div class="sum">306 855 ₽</div>
+      <div class="pp">17%</div>
+    </div><div class="row">
+      <div class="num">3</div>
+      <div class="name">melharucos</div>
+      <div class="seg"><div class="a" style="width:39.49761667358226%"></div><div class="p" style="width:16.889280008044487%"></div></div>
+      <div class="sum">260 412 ₽</div>
+      <div class="pp">30%</div>
+    </div><div class="row">
+      <div class="num">4</div>
+      <div class="name">Praden</div>
+      <div class="seg"><div class="a" style="width:44.42841815371544%"></div><div class="p" style="width:6.8206707724795095%"></div></div>
+      <div class="sum">236 684 ₽</div>
+      <div class="pp">13%</div>
+    </div><div class="row">
+      <div class="num">5</div>
+      <div class="name">nenormova</div>
+      <div class="seg"><div class="a" style="width:39.19777132525482%"></div><div class="p" style="width:11.90910769798009%"></div></div>
+      <div class="sum">236 028 ₽</div>
+      <div class="pp">23%</div>
+    </div><div class="row">
+      <div class="num">6</div>
+      <div class="name">KarmikKoala</div>
+      <div class="seg"><div class="a" style="width:37.47181466067888%"></div><div class="p" style="width:6.062818464426229%"></div></div>
+      <div class="sum">201 057 ₽</div>
+      <div class="pp">14%</div>
+    </div><div class="row">
+      <div class="num">7</div>
+      <div class="name">Arrowwoods</div>
+      <div class="seg"><div class="a" style="width:36.53195221173891%"></div><div class="p" style="width:5.6297600026815005%"></div></div>
+      <div class="sum">194 716 ₽</div>
+      <div class="pp">13%</div>
+    </div><div class="row">
+      <div class="num">8</div>
+      <div class="name">GLADVALAKAS</div>
+      <div class="seg"><div class="a" style="width:30.44776231222558%"></div><div class="p" style="width:10.501667697309717%"></div></div>
+      <div class="sum">189 117 ₽</div>
+      <div class="pp">26%</div>
+    </div><div class="row">
+      <div class="num">9</div>
+      <div class="name">AlinaRinRin</div>
+      <div class="seg"><div class="a" style="width:21.471545211703987%"></div><div class="p" style="width:12.125634763560146%"></div></div>
+      <div class="sum">155 162 ₽</div>
+      <div class="pp">36%</div>
+    </div><div class="row">
+      <div class="num">10</div>
+      <div class="name">Charmy_Games</div>
+      <div class="seg"><div class="a" style="width:13.594270255459673%"></div><div class="p" style="width:16.239692315427394%"></div></div>
+      <div class="sum">137 783 ₽</div>
+      <div class="pp">54%</div>
+    </div><div class="row">
+      <div class="num">11</div>
+      <div class="name">ViktorZu</div>
+      <div class="seg"><div class="a" style="width:24.10338439301909%"></div><div class="p" style="width:2.05702769328747%"></div></div>
+      <div class="sum">120 817 ₽</div>
+      <div class="pp">8%</div>
+    </div><div class="row">
+      <div class="num">12</div>
+      <div class="name">VJLinktopgamer</div>
+      <div class="seg"><div class="a" style="width:15.909965933239578%"></div><div class="p" style="width:5.954551683697739%"></div></div>
+      <div class="sum">100 977 ₽</div>
+      <div class="pp">27%</div>
+    </div><div class="row">
+      <div class="num">13</div>
+      <div class="name">OZON689GAMES3</div>
+      <div class="seg"><div class="a" style="width:15.19583087689943%"></div><div class="p" style="width:2.4900861550322%"></div></div>
+      <div class="sum">81 679 ₽</div>
+      <div class="pp">14%</div>
+    </div><div class="row">
+      <div class="num">14</div>
+      <div class="name">Lasqa</div>
+      <div class="seg"><div class="a" style="width:10.3751756512187%"></div><div class="p" style="width:0.32479384630854646%"></div></div>
+      <div class="sum">49 416 ₽</div>
+      <div class="pp">3%</div>
+    </div><div class="row">
+      <div class="num">15</div>
+      <div class="name">Dunduk</div>
+      <div class="seg"><div class="a" style="width:0%"></div><div class="p" style="width:1%"></div></div>
+      <div class="sum">0 ₽</div>
+      <div class="pp">0%</div>
+    </div></div>
+  <footer>Суммы из «Google Таблица» · процент справа — доля полосок в сумме участника</footer>
+</div>
+</body>
+</html>
