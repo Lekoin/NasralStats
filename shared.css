@@ -206,3 +206,5 @@ table.rank td:nth-child(3) { white-space:nowrap; }
 table.rank td:nth-child(3) .bar { display:inline-block; vertical-align:middle; margin:0; }
 table.rank td:nth-child(3) .bar + .cellrate,
 table.rank td:nth-child(3) .bar + .pct { display:inline-block; vertical-align:middle; line-height:1; }
+.hero .sheet-link { color:var(--red); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.hero .sheet-link:hover { color:#FCA5A5; }
