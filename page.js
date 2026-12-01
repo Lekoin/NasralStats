@@ -82,6 +82,7 @@
   function renderRank() {
     if (!rankBody) return;
     var key = rankState.key;
+    var desc = rankState.desc;
     var list = PEOPLE.slice().sort(function (a, b) {
       var va = valueOf(a, key);
       var vb = valueOf(b, key);
