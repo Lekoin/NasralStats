@@ -5,10 +5,10 @@
       "total": 499331.41,
       "auction": 417831.42,
       "poloski": 81500,
-      "viewers": 5340,
-      "hours": 14.5,
-      "rate": 6.45,
-      "perHour": 34436.65,
+      "viewers": 5382,
+      "hours": 16.7,
+      "rate": 5.56,
+      "perHour": 29900.08,
       "games": [
         {
           "title": "The Mercury Man",
@@ -37,10 +37,10 @@
       "total": 390855.04,
       "auction": 255855.04,
       "poloski": 135000,
-      "viewers": 23751,
-      "hours": 19.4,
-      "rate": 0.85,
-      "perHour": 20147.17,
+      "viewers": 23464,
+      "hours": 20.8,
+      "rate": 0.8,
+      "perHour": 18791.11,
       "games": [
         {
           "title": "Dawg Game",
@@ -64,10 +64,10 @@
       "total": 270912.4,
       "auction": 182412.4,
       "poloski": 88500,
-      "viewers": 6455,
-      "hours": 27.8,
-      "rate": 1.51,
-      "perHour": 9745.05,
+      "viewers": 6401,
+      "hours": 28.3,
+      "rate": 1.5,
+      "perHour": 9572.88,
       "games": [
         {
           "title": "Carmageddon TDR 2000",
@@ -91,10 +91,10 @@
       "total": 245684.39,
       "auction": 205184.39,
       "poloski": 40500,
-      "viewers": 1721,
-      "hours": 22.7,
-      "rate": 6.29,
-      "perHour": 10823.1,
+      "viewers": 1722,
+      "hours": 22.9,
+      "rate": 6.23,
+      "perHour": 10728.58,
       "games": [
         {
           "title": "LEGO Batman: Legacy of the Dark Knight",
@@ -118,10 +118,10 @@
       "total": 236027.62,
       "auction": 181027.62,
       "poloski": 55000,
-      "viewers": 2200,
-      "hours": 20.2,
-      "rate": 5.31,
-      "perHour": 11684.54,
+      "viewers": 2255,
+      "hours": 22.4,
+      "rate": 4.67,
+      "perHour": 10536.95,
       "games": [
         {
           "title": "Cyberpunk 2077",
@@ -145,10 +145,10 @@
       "total": 231617.33,
       "auction": 140617.33,
       "poloski": 91000,
-      "viewers": 4377,
-      "hours": 21.7,
-      "rate": 2.44,
-      "perHour": 10673.61,
+      "viewers": 4351,
+      "hours": 23.9,
+      "rate": 2.23,
+      "perHour": 9691.1,
       "games": [
         {
           "title": "XCOM: Enemy Unknown",
@@ -167,10 +167,10 @@
       "total": 218556.61,
       "auction": 173056.61,
       "poloski": 45500,
-      "viewers": 3226,
-      "hours": 22.1,
-      "rate": 3.07,
-      "perHour": 9889.44,
+      "viewers": 3242,
+      "hours": 24.3,
+      "rate": 2.77,
+      "perHour": 8994.1,
       "games": [
         {
           "title": "Prince of Persia: The Two Thrones",
@@ -194,10 +194,10 @@
       "total": 196216.03,
       "auction": 168716.03,
       "poloski": 27500,
-      "viewers": 3195,
-      "hours": 21.8,
-      "rate": 2.82,
-      "perHour": 9000.74,
+      "viewers": 3168,
+      "hours": 24.1,
+      "rate": 2.57,
+      "perHour": 8141.74,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -236,17 +236,17 @@
       "rankAuction": 13,
       "rankPoloski": 2,
       "file": "10-Charmy_Games",
-      "rankViewers": 12
+      "rankViewers": 13
     },
     {
       "name": "AlinaRinRin",
       "total": 155162.33,
       "auction": 99162.34,
       "poloski": 56000,
-      "viewers": 2337,
-      "hours": 15.2,
-      "rate": 4.37,
-      "perHour": 10208.05,
+      "viewers": 2295,
+      "hours": 17.4,
+      "rate": 3.89,
+      "perHour": 8917.38,
       "games": [
         {
           "title": "Getting Over It with Bennett Foddy",
@@ -275,10 +275,10 @@
       "total": 122317,
       "auction": 111317,
       "poloski": 11000,
-      "viewers": 939,
-      "hours": 19.9,
-      "rate": 6.55,
-      "perHour": 6146.58,
+      "viewers": 992,
+      "hours": 22.1,
+      "rate": 5.58,
+      "perHour": 5534.71,
       "games": [
         {
           "title": "Inscryption",
@@ -307,10 +307,10 @@
       "total": 113477.21,
       "auction": 73477.22,
       "poloski": 40000,
-      "viewers": 2175,
-      "hours": 17,
-      "rate": 3.07,
-      "perHour": 6675.13,
+      "viewers": 2037,
+      "hours": 19.2,
+      "rate": 2.9,
+      "perHour": 5910.27,
       "games": [
         {
           "title": "Assassin's Creed: Unity",
@@ -339,10 +339,10 @@
       "total": 92179.12,
       "auction": 70179.12,
       "poloski": 22000,
-      "viewers": 1623,
-      "hours": 21.1,
-      "rate": 2.69,
-      "perHour": 4368.68,
+      "viewers": 1603,
+      "hours": 23.3,
+      "rate": 2.47,
+      "perHour": 3956.19,
       "games": [
         {
           "title": "Postal 2",
@@ -366,10 +366,10 @@
       "total": 55415.82,
       "auction": 47915.82,
       "poloski": 7500,
-      "viewers": 1487,
-      "hours": 21.5,
-      "rate": 1.73,
-      "perHour": 2577.48,
+      "viewers": 1545,
+      "hours": 23.7,
+      "rate": 1.51,
+      "perHour": 2338.22,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -386,7 +386,7 @@
       "rankAuction": 14,
       "rankPoloski": 14,
       "file": "15-Lasqa",
-      "rankViewers": 13
+      "rankViewers": 12
     },
     {
       "name": "Dunduk",

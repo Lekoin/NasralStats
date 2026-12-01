@@ -157,8 +157,8 @@ function personPage(p) {
   <section class="panel wide">
     <h3>Стоимость зрителя <span class="dim">донаты ÷ (средний онлайн × часы эфира)</span></h3>
     <div class="costgrid">
-      ${byCost.map((x, k) => `<div class="costcell ${x.name === p.name ? "me" : ""}">
-        <span class="cn">${k + 1}</span><span class="nm"><a href="${x.file}.html">${esc(x.name)}</a></span>
+      ${byCost.map((x) => `<div class="costcell ${x.name === p.name ? "me" : ""}">
+        <span class="cn">${costPos.get(x.name) || placeAll[x.name]}</span><span class="nm"><a href="${x.file}.html">${esc(x.name)}</a></span>
         <b>${fdec(x.rate, 2)} ₽</b><i>${fmt(x.viewers)}</i></div>`).join("")}
     </div>
   </section>
