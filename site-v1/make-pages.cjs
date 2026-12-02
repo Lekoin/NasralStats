@@ -40,6 +40,7 @@ function shell({ title, head, body, extra }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <link rel="stylesheet" href="${head}shared.css">
+<link rel="icon" type="image/svg+xml" href="${head}favicon.svg">
 </head>
 <body class="detail">
 <header class="top">
@@ -91,8 +92,10 @@ function personPage(p) {
 
   const gameRows = games.map((g) => {
     const droppped = (p.droppedGames || []).some((t) => String(t).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase() === String(g.title).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase());
+    const isBest = !droppped && g.auction === Math.max.apply(null, games.filter((x) => !(p.droppedGames || []).some((t) => String(t).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase() === String(x.title).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase())).map((x) => x.auction));
+    const cls = droppped ? " dropped" : (isBest ? " best" : "");
     return `
-        <div class="gamerow${droppped ? " dropped" : ""}"><span>${esc(g.title)}${droppped ? ' <em class="drop-tag">дроп</em>' : ""}</span>
+        <div class="gamerow${cls}"><span>${esc(g.title)}${droppped ? ' <em class="drop-tag">дроп</em>' : (isBest ? ' <em class="best-tag">лучшая</em>' : "")}</span>
           <b>${fmt(g.auction)} ₽</b>
           <i>${fmt(p.auction ? (g.auction / p.auction) * 100 : 0)}%</i></div>
         <div class="gamerow sub2"><span>полоски</span><b>${fmt(g.poloski)} ₽</b><i>${fmt(p.poloski ? (g.poloski / p.poloski) * 100 : 0)}%</i></div>`;

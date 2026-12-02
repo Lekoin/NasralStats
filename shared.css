@@ -125,7 +125,7 @@ table.rank tr.m2 .num { color:var(--silver); }
 table.rank tr.m3 .num { color:var(--bronze); }
 .who a { font-weight:650; color:#fff; font-size:15px; }
 .who a:hover { color:var(--accent); }
-.who .sub { display:block; margin-top:3px; font-size:12.5px; color:var(--dim); }
+.who .sub { display:block; margin-top:3px; font-size:12.5px; color:var(--dim); white-space:nowrap; }
 table.rank td.r { font-weight:550; color:var(--soft); }
 table.rank td.r b { color:#fff; font-weight:700; }
 .bar {
@@ -244,7 +244,10 @@ footer code { background:#203139; border:1px solid #3b4c53; border-radius:6px; p
 .gamerow.sub2 span, .gamerow.sub2 b, .gamerow.sub2 i { color:var(--dim); }
 .gamerow.dropped > span { color:#ff6b6b; }
 .gamerow.dropped > b { color:#ff6b6b; }
+.gamerow.best > span { color:var(--accent); }
+.gamerow.best > b { color:var(--accent); }
 .drop-tag { display:inline-block; margin-left:8px; padding:1px 7px; border-radius:8px; background:rgba(255,107,107,.15); color:#ff6b6b; font-style:normal; font-size:11px; font-weight:650; vertical-align:middle; text-transform:uppercase; letter-spacing:.3px; }
+.best-tag { display:inline-block; margin-left:8px; padding:1px 7px; border-radius:8px; background:rgba(186,238,142,.15); color:var(--accent); font-style:normal; font-size:11px; font-weight:650; vertical-align:middle; text-transform:uppercase; letter-spacing:.3px; }
 .costgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px 22px; }
 .costcell { display:grid; grid-template-columns:22px 1fr 76px 60px; gap:8px; padding:8px 0; font-size:14px; align-items:center; }
 .costcell .cn { color:var(--dim); font-weight:600; }

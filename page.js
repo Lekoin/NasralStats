@@ -141,8 +141,8 @@
       var placeNo = placeAll[p.name] || (i + 1);
       html += '<tr class="' + (placeNo <= 3 ? "m" + placeNo : "") + '">' +
         '<td class="num">' + placeNo + '</td>' +
-        '<td class="who"><a href="streamer/' + p.file + '.html">' + p.name + '</a>' +
-          '<span class="sub">' + fmt(p.total) + ' ₽ · ' + fmt(p.total / (p.viewers || 1)) + ' ₽ на зрителя</span></td>' +
+'<td class="who"><a href="streamer/' + p.file + '.html">' + p.name + '</a>' +
+                  '<span class="sub">' + fmt(p.total) + ' ₽ · ' + fmt(p.total / (p.viewers || 1)) + ' ₽ на зрителя · ср. за аук ' + fmt((p.games || []).length ? p.auction / p.games.length : 0) + ' ₽</span></td>' +
         '<td class="barcell"><span class="bar teal" style="width:180px"><i style="width:' + Math.max((p.total / maxTotal) * 100, 1) + '%"></i></span>' +
           '<span class="pct">' + fdec(sumAll ? (p.total / sumAll) * 100 : 0) + '%</span></td>' +
         '<td class="r">' + fmt(p.auction) + '</td>' +
