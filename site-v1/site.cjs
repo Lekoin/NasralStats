@@ -16,6 +16,20 @@ function round2(n) {
 async function main() {
   const cfg = JSON.parse(fs.readFileSync(path.join(SITE, "..", "настройки.json"), "utf8").replace(/^\uFEFF/, ""));
   const model = await data.build(cfg, path.join(SITE, ".."), () => {});
+  // Дропнутые игры (красные в таблице): { имя: Set(названий) }
+  const dropPath = path.join(SITE, "..", "дропы.csv");
+  const dropsMap = new Map();
+  if (fs.existsSync(dropPath)) {
+    const norm = (x) => String(x).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase();
+    const dl = fs.readFileSync(dropPath, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
+    for (let i = 1; i < dl.length; i++) {
+      const parts = dl[i].split(";").map((s) => s.trim());
+      if (!parts[0] || !parts[1]) continue;
+      const pk = norm(parts[0]);
+      if (!dropsMap.has(pk)) dropsMap.set(pk, new Set());
+      dropsMap.get(pk).add(norm(parts[1]));
+    }
+  }
   const slidesDir = process.argv[2] ? path.resolve(process.argv[2]) : null;
 
   const PEOPLE = model.byTotal.map((p) => ({
@@ -32,6 +46,18 @@ async function main() {
       auction: round2(g.auction),
       poloski: round2(g.poloski),
     })),
+    dropped: (function () {
+      const set = dropsMap.get(String(p.name).trim().toLowerCase());
+      if (!set) return 0;
+      const normg = (x) => String(x).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase();
+      return round2(p.games.filter((g) => set.has(normg(g.title))).reduce((s, g) => s + g.auction, 0));
+    })(),
+    droppedGames: (function () {
+      const set = dropsMap.get(String(p.name).trim().toLowerCase());
+      if (!set) return [];
+      const normg = (x) => String(x).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase();
+      return p.games.filter((g) => set.has(normg(g.title))).map((g) => g.title.replace(/[\u200b\u200c\u200d\ufeff]/g, "").trim());
+    })(),
     rankTotal: p.rankTotal,
     rankAuction: p.rankAuction,
     rankPoloski: p.rankPoloski,
@@ -86,6 +112,7 @@ async function main() {
     ", rankPoloski:" + p.rankPoloski +
     ", rankViewers:" + p.rankViewers +
     ", games:" + JSON.stringify(p.games) +
+    ", dropped:" + p.dropped +
     ", file:" + JSON.stringify(p.file) + " }"
   );
   const today = new Date();

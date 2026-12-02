@@ -89,11 +89,14 @@ function personPage(p) {
     : "первое место по сумме донатов";
   const rel = (v) => (v && p.total ? (v / p.total >= 1 ? "×" + fdec(v / p.total, 1) : "÷" + fdec(p.total / v, 1)) : "—");
 
-  const gameRows = games.map((g) => `
-        <div class="gamerow"><span>${esc(g.title)}</span>
+  const gameRows = games.map((g) => {
+    const droppped = (p.droppedGames || []).some((t) => String(t).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase() === String(g.title).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase());
+    return `
+        <div class="gamerow${droppped ? " dropped" : ""}"><span>${esc(g.title)}${droppped ? ' <em class="drop-tag">дроп</em>' : ""}</span>
           <b>${fmt(g.auction)} ₽</b>
           <i>${fmt(p.auction ? (g.auction / p.auction) * 100 : 0)}%</i></div>
-        <div class="gamerow sub2"><span>полоски</span><b>${fmt(g.poloski)} ₽</b><i>${fmt(p.poloski ? (g.poloski / p.poloski) * 100 : 0)}%</i></div>`).join("");
+        <div class="gamerow sub2"><span>полоски</span><b>${fmt(g.poloski)} ₽</b><i>${fmt(p.poloski ? (g.poloski / p.poloski) * 100 : 0)}%</i></div>`;
+  }).join("");
 
   const neighbourRows = neighbours.map((n) => `
         <div class="rankrow ${n.name === p.name ? "me" : ""}">
@@ -119,6 +122,7 @@ function personPage(p) {
     <div class="kpi"><div class="label">Аукцион</div><div class="value">${fmt(p.auction)} ₽</div><div class="sub">${fmt(aucShare * 100)}% его суммы</div></div>
     <div class="kpi red"><div class="label">Полоски</div><div class="value">${fmt(p.poloski)} ₽</div><div class="sub">${fmt(polShare * 100)}% его суммы</div></div>
     <div class="kpi"><div class="label">₽ за час</div><div class="value">${p.perHour === null ? "—" : fmt(p.perHour) + " ₽"}</div><div class="sub">${fdec(p.hours, 1)} часа в эфире</div></div>
+    ${p.dropped > 0 ? `<div class="kpi drop"><div class="label">Дропнуто игр на</div><div class="value">${fmt(p.dropped)} ₽</div><div class="sub">${(p.droppedGames || []).length} ${(p.droppedGames || []).length === 1 ? "игра дропнута" : "игр дропнуто"}</div></div>` : ""}
   </div>
 
   <div class="cols">

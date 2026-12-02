@@ -49,6 +49,16 @@
     var kpiMaxSub = document.getElementById("kpi-max-sub");
     if (kpiMaxSub) kpiMaxSub.innerHTML = byCost.slice(0, 3).map(function (p) { return '<a href="streamer/' + p.file + '.html">' + p.name + '</a> ' + fdec(p.rate, 2); }).join(" · ");
   }
+  // Дропнуто игр
+  var kpiDrop = document.getElementById("kpi-drop");
+  var droppedList = PEOPLE.filter(function (p) { return p.dropped > 0; });
+  if (kpiDrop) kpiDrop.textContent = droppedList.length ? fmt(droppedList.reduce(function (s, p) { return s + p.dropped; }, 0)) + " ₽" : "0 ₽";
+  var kpiDropSub = document.getElementById("kpi-drop-sub");
+  if (kpiDropSub) {
+    kpiDropSub.innerHTML = droppedList.length
+      ? droppedList.map(function (p) { return '<a href="streamer/' + p.file + '.html">' + p.name + '</a> ' + fmt(p.dropped); }).join(" · ")
+      : "нет";
+  }
 
   // Стоимость зрителей
   var costBody = document.getElementById("cost-body");

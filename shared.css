@@ -90,6 +90,8 @@ nav a:hover { background:#2b4048; border-color:#73907c; color:var(--ink); }
 .kpi .label { font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
 .kpi .value { margin-top:9px; font-size:30px; font-weight:700; letter-spacing:-.03em; color:#fff; }
 .kpi.red .value { color:var(--accent); }
+.kpi.drop .value { color:#ff6b6b; }
+.kpi.drop .sub a { color:#ff8a8a; }
 .kpi .sub { margin-top:6px; font-size:13.5px; color:var(--muted); line-height:1.5; }
 
 /* sections */
@@ -240,6 +242,9 @@ footer code { background:#203139; border:1px solid #3b4c53; border-radius:6px; p
 .gamerow i { color:var(--dim); font-style:normal; text-align:right; font-weight:550; }
 .gamerow.sub2 { padding-top:0; font-size:13px; }
 .gamerow.sub2 span, .gamerow.sub2 b, .gamerow.sub2 i { color:var(--dim); }
+.gamerow.dropped > span { color:#ff6b6b; }
+.gamerow.dropped > b { color:#ff6b6b; }
+.drop-tag { display:inline-block; margin-left:8px; padding:1px 7px; border-radius:8px; background:rgba(255,107,107,.15); color:#ff6b6b; font-style:normal; font-size:11px; font-weight:650; vertical-align:middle; text-transform:uppercase; letter-spacing:.3px; }
 .costgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px 22px; }
 .costcell { display:grid; grid-template-columns:22px 1fr 76px 60px; gap:8px; padding:8px 0; font-size:14px; align-items:center; }
 .costcell .cn { color:var(--dim); font-weight:600; }
