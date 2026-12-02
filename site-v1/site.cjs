@@ -126,9 +126,64 @@ async function main() {
     snapDay = Math.max(1, diff + 1);
   }
   const snapLabel = today.getDate() + " " + MONTHS[today.getMonth()];
+
+  // Аукционы по часам (из аукционы - аукционы.csv), без 30.11 19:00
+  function computeHours() {
+    const p = path.join(SITE, "..", "аукционы - аукционы.csv");
+    if (!fs.existsSync(p)) return [];
+    const txt = fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
+    const rr = []; let row = [], f = "", q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) { if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else { if (c === '"') q = true; else if (c === ',') { row.push(f); f = ""; } else if (c === '\n') { row.push(f); f = ""; rr.push(row); row = []; } else if (c === '\r') {} else f += c; }
+    }
+    if (f.length || row.length) { row.push(f); rr.push(row); }
+    const rows2 = rr.filter((r) => r.length > 1 && r[0].trim()).slice(1);
+    const normD = (s) => { const a = String(s).trim().split("."); return String(Number(a[0])).padStart(2, "0") + "." + String(Number(a[1])).padStart(2, "0"); };
+    const byHour = {};
+    for (const r of rows2) {
+      const sum = Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0;
+      const d = normD(r[3]);
+      const h = Number(String(r[4]).trim().split(":")[0]);
+      if (d === "30.11" && h === 19) continue;
+      byHour[h] = (byHour[h] || 0) + sum;
+    }
+    return Object.keys(byHour).map(Number).sort((a, b) => a - b).map((h) => ({ h: h, sum: Math.round(byHour[h]) }));
+  }
+  const HOURS = computeHours();
+
+  // Донаты по датам (включая 30.11)
+  function computeDays() {
+    const p = path.join(SITE, "..", "аукционы - аукционы.csv");
+    if (!fs.existsSync(p)) return [];
+    const txt = fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
+    const rr = []; let row = [], f = "", q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) { if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else { if (c === '"') q = true; else if (c === ',') { row.push(f); f = ""; } else if (c === '\n') { row.push(f); f = ""; rr.push(row); row = []; } else if (c === '\r') {} else f += c; }
+    }
+    if (f.length || row.length) { row.push(f); rr.push(row); }
+    const rows2 = rr.filter((r) => r.length > 1 && r[0].trim()).slice(1);
+    const normD = (s) => { const a = String(s).trim().split("."); return String(Number(a[0])).padStart(2, "0") + "." + String(Number(a[1])).padStart(2, "0"); };
+    const byDay = {};
+    for (const r of rows2) {
+      const sum = Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0;
+      const d = normD(r[3]);
+      if (!byDay[d]) byDay[d] = { sum: 0, n: 0 };
+      byDay[d].sum += sum; byDay[d].n++;
+    }
+    const dnum = (d) => { const a = d.split(".").map(Number); return a[1] * 100 + a[0]; };
+    return Object.keys(byDay).sort((a, b) => dnum(a) - dnum(b)).map((d) => ({ d: d, sum: Math.round(byDay[d].sum), n: byDay[d].n }));
+  }
+  const DAYS = computeDays();
+
   const dataJs = "window.PEOPLE = [\n" + rows.join(",\n") + "\n];\n" +
     "window.TOTALS = " + JSON.stringify(totals) + ";\n" +
     "window.COST_SLIDE = " + JSON.stringify(costFile) + ";\n" +
+    "window.HOURS = " + JSON.stringify(HOURS) + ";\n" +
+    "window.DAYS = " + JSON.stringify(DAYS) + ";\n" +
     "window.SNAP = { date: " + JSON.stringify(snapDate) + ", label: " + JSON.stringify(snapLabel) + ", day: " + snapDay + " };\n";
   fs.writeFileSync(path.join(SITE, "data.js"), dataJs, "utf8");
 

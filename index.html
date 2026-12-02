@@ -15,6 +15,8 @@
     <nav>
       <a href="#earn">Заработок за час</a>
       <a href="#cost">Стоимость зрителей</a>
+      <a href="#days">По датам</a>
+      <a href="#hours">По часам</a>
       <a href="#rank">Рейтинг по сумме</a>
       <a href="#players">Участники</a>
     </nav>
@@ -30,14 +32,31 @@
        У каждого участника есть своя страница с разбором цифр.</p>
 
     <div class="kpis">
-      <div class="kpi"><div class="label">Всего собрано</div><div class="value" id="kpi-sum">—</div><div class="sub" id="kpi-sum-sub"></div></div>
-      <div class="kpi"><div class="label">Среднее на участника</div><div class="value" id="kpi-mean">—</div><div class="sub" id="kpi-mean-sub"></div></div>
-      <div class="kpi"><div class="label">Лидер</div><div class="value" id="kpi-leader">—</div><div class="sub" id="kpi-leader-sub"></div></div>
-      <div class="kpi red"><div class="label">Максимум ₽ за час зрителя</div><div class="value" id="kpi-max">—</div><div class="sub" id="kpi-max-sub"></div></div>
-    <div class="kpi"><div class="label">Дропнуто игр на</div><div class="value" id="kpi-drop">—</div><div class="sub" id="kpi-drop-sub"></div></div>
+<div class="kpi red"><div class="label">Всего собрано</div><div class="value" id="kpi-sum">—</div><div class="sub" id="kpi-sum-sub"></div></div>
+<div class="kpi"><div class="label">Среднее на участника</div><div class="value" id="kpi-mean">—</div><div class="sub" id="kpi-mean-sub"></div></div>
+<div class="kpi red"><div class="label">Лидер</div><div class="value" id="kpi-leader">—</div><div class="sub" id="kpi-leader-sub"></div></div>
+<div class="kpi"><div class="label">Максимум ₽ за час зрителя</div><div class="value" id="kpi-max">—</div><div class="sub" id="kpi-max-sub"></div></div>
+<div class="kpi"><div class="label">Дропнуто игр на</div><div class="value" id="kpi-drop">—</div><div class="sub" id="kpi-drop-sub"></div></div>
+<div class="kpi"><div class="label">Разработчикам</div><div class="value" id="kpi-dev">—</div><div class="sub" id="kpi-dev-sub"></div></div>
     </div>
   </div>
 </div>
+
+<section id="days">
+  <div class="wrap">
+    <h2>Аукционы <span class="accent">по датам</span></h2>
+    <p class="lead">Сумма аукционов за каждый день ивента (включая 30.11).</p>
+    <div class="daychart" id="daychart"></div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <h2>Аукционы <span class="accent">по часам</span></h2>
+    <p class="lead">Сколько денег пришло в каждый час суток (суммарно по всем дням). Старт-масс 30.11 в 19:00 не учтён.</p>
+    <div class="hourchart" id="hourchart"></div>
+  </div>
+</section>
 
 <section id="rank">
   <div class="wrap">

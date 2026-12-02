@@ -59,6 +59,44 @@
       ? droppedList.map(function (p) { return '<a href="streamer/' + p.file + '.html">' + p.name + '</a> ' + fmt(p.dropped); }).join(" · ")
       : "нет";
   }
+  // Разработчикам (10% от общей суммы)
+  var kpiDev = document.getElementById("kpi-dev");
+  var devSum = Math.round(totalAllFromTable * 0.1);
+  if (kpiDev) kpiDev.textContent = fmt(devSum) + " ₽";
+  var kpiDevSub = document.getElementById("kpi-dev-sub");
+  if (kpiDevSub) kpiDevSub.textContent = "10% от " + fmt(totalAllFromTable) + " ₽";
+
+  // Аукционы по часам
+  var hourchart = document.getElementById("hourchart");
+  var HOURS = window.HOURS || [];
+  if (hourchart && HOURS.length) {
+    var maxH = Math.max.apply(null, HOURS.map(function (x) { return x.sum; })) || 1;
+    hourchart.innerHTML = HOURS.map(function (x) {
+      var hh = (x.h < 10 ? "0" : "") + x.h;
+      var heightPct = Math.max((x.sum / maxH) * 100, 2);
+      return '<div class="hourbar-wrap">' +
+        '<div class="hourbar-amt">' + fmt(x.sum) + '</div>' +
+        '<div class="hourbar-track"><div class="hourbar" style="height:' + heightPct + '%"></div></div>' +
+        '<div class="hourbar-label">' + hh + ':00</div>' +
+        '</div>';
+    }).join("");
+  }
+
+  // Донаты по датам
+  var daychart = document.getElementById("daychart");
+  var DAYS = window.DAYS || [];
+  if (daychart && DAYS.length) {
+    var maxD = Math.max.apply(null, DAYS.map(function (x) { return x.sum; })) || 1;
+    daychart.innerHTML = DAYS.map(function (x) {
+      var heightPct = Math.max((x.sum / maxD) * 100, 2);
+      return '<div class="hourbar-wrap">' +
+        '<div class="hourbar-amt">' + fmt(x.sum) + ' ₽</div>' +
+        '<div class="hourbar-track"><div class="hourbar" style="height:' + heightPct + '%"></div></div>' +
+        '<div class="hourbar-label">' + x.d + '</div>' +
+        '<div class="hourbar-note">' + x.n + ' ауд.</div>' +
+        '</div>';
+    }).join("");
+  }
 
   // Стоимость зрителей
   var costBody = document.getElementById("cost-body");
