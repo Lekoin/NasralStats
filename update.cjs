@@ -1,14 +1,14 @@
 // Обновление сайта статистики NASRAL — один надёжный шаг.
 // Запуск:  $SITE\vendor\node.exe $SITE\update.cjs   (или через обновить-сайт.cmd)
 // Все скрипты сборки (site-v1, lib, vendor) лежат рядом (клон ветки gh-pages).
-// Свежий онлайн.csv берётся из папки проекта и копируется сюда.
+// Источник онлайна — ЭТОТ файл $SITE\онлайн.csv (его правит пользователь).
+// Ничего из других папок сюда не копируется, чтобы не затирать свежие данные.
 
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
 const SITE = __dirname;
-const PROJECT = String.raw`C:\Users\qxuis\Documents\Проект по умолчанию\slides\NasralStats`;
 const NODE = path.join(SITE, "vendor", "node.exe");
 
 const ok = (m) => console.log("\n" + m);
@@ -21,13 +21,11 @@ function runGit(args) {
   return execFileSync("git", ["-C", SITE, ...args], { stdio: "inherit", encoding: "utf8" });
 }
 
-// ---- 1. Свежий онлайн.csv из проекта ----
-ok("=== 1. Копируем свежий онлайн.csv из папки проекта ===");
-const srcOnline = path.join(PROJECT, "онлайн.csv");
-if (!fs.existsSync(srcOnline)) err("не найден " + srcOnline);
+// ---- 1. Проверка источника ----
+ok("=== 1. Проверяем источник онлайна ===");
 if (!fs.existsSync(path.join(SITE, ".git"))) err("нет папки .git в " + SITE);
-fs.copyFileSync(srcOnline, path.join(SITE, "онлайн.csv"));
-console.log("онлайн.csv скопирован.");
+if (!fs.existsSync(path.join(SITE, "онлайн.csv"))) err("не найден " + path.join(SITE, "онлайн.csv"));
+console.log("Источник: " + path.join(SITE, "онлайн.csv") + " (правится здесь, не трогаем другие копии).");
 
 // ---- 2. Пересборка ----
 ok("=== 2. Пересборка данных ===");
