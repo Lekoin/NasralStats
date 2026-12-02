@@ -66,6 +66,27 @@
     }).join("");
   }
 
+  // Заработок за час
+  var earnBody = document.getElementById("earn-body");
+  if (earnBody) {
+    var byEarn = PEOPLE.filter(function (p) { return p.perHour !== null && p.hours > 0; })
+      .sort(function (a, b) { return b.perHour - a.perHour; });
+    if (byEarn.length) {
+      var topEarn = byEarn[0].perHour;
+      earnBody.innerHTML = byEarn.map(function (p, i) {
+        return '<tr class="' + (i < 3 ? "m" + (i + 1) : "") + '">' +
+          '<td class="num">' + (i + 1) + '</td>' +
+          '<td class="who"><a href="streamer/' + p.file + '.html">' + p.name + '</a>' +
+            '<span class="sub">' + fmt(p.total) + ' ₽ за ' + fdec(p.hours) + ' ч эфира</span></td>' +
+          '<td class="r"><span class="bar" style="width:180px;vertical-align:middle"><i style="width:' + Math.max((p.perHour / topEarn) * 100, 2) + '%"></i></span>' +
+            '<b class="cellrate">' + fmt(p.perHour) + ' ₽</b></td>' +
+          '<td class="r">' + fmt(p.total) + ' ₽</td>' +
+          '<td class="r">' + fdec(p.hours) + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+  }
+
   // Рейтинг по сумме (сортировка)
   var rankBody = document.getElementById("rank-body");
   var rankState = { key: "total", desc: true };
