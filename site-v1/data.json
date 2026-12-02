@@ -115,13 +115,13 @@
     },
     {
       "name": "nenormova",
-      "total": 236027.62,
+      "total": 238527.62,
       "auction": 181027.62,
-      "poloski": 55000,
+      "poloski": 57500,
       "viewers": 2258,
       "hours": 23.5,
-      "rate": 4.45,
-      "perHour": 10043.73,
+      "rate": 4.5,
+      "perHour": 10150.11,
       "games": [
         {
           "title": "Cyberpunk 2077",
@@ -131,12 +131,12 @@
         {
           "title": "Frostpunk 2",
           "auction": 145027.62,
-          "poloski": 0
+          "poloski": 2500
         }
       ],
       "rankTotal": 5,
       "rankAuction": 5,
-      "rankPoloski": 7,
+      "rankPoloski": 6,
       "file": "14-nenormova",
       "rankViewers": 8
     },
@@ -271,7 +271,7 @@
       ],
       "rankTotal": 10,
       "rankAuction": 11,
-      "rankPoloski": 6,
+      "rankPoloski": 7,
       "file": "09-AlinaRinRin",
       "rankViewers": 7
     },
@@ -411,10 +411,10 @@
     }
   ],
   "totals": {
-    "totalAll": 3063625.89,
+    "totalAll": 3066125.89,
     "auctionAll": 2259125.92,
-    "poloskiAll": 804500,
-    "mean": 204241.73,
+    "poloskiAll": 807000,
+    "mean": 204408.39,
     "median": 218556.61
   },
   "snap": {
