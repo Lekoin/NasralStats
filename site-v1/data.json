@@ -36,13 +36,13 @@
     },
     {
       "name": "Dawgonosik",
-      "total": 520331.41,
+      "total": 586831.41,
       "auction": 417831.42,
-      "poloski": 102500,
+      "poloski": 169000,
       "viewers": 5352,
       "hours": 19.4,
-      "rate": 5.01,
-      "perHour": 26821.21,
+      "rate": 5.65,
+      "perHour": 30249.04,
       "games": [
         {
           "title": "The Mercury Man",
@@ -57,14 +57,14 @@
         {
           "title": "Diablo II: Resurrected",
           "auction": 201054.8,
-          "poloski": 58500
+          "poloski": 125000
         }
       ],
       "dropped": 0,
       "droppedGames": [],
       "rankTotal": 2,
       "rankAuction": 1,
-      "rankPoloski": 5,
+      "rankPoloski": 2,
       "file": "02-Dawgonosik",
       "rankViewers": 3
     },
@@ -92,8 +92,8 @@
       "dropped": 0,
       "droppedGames": [],
       "rankTotal": 3,
-      "rankAuction": 4,
-      "rankPoloski": 2,
+      "rankAuction": 5,
+      "rankPoloski": 3,
       "file": "08-GLADVALAKAS",
       "rankViewers": 4
     },
@@ -132,9 +132,45 @@
       "droppedGames": [],
       "rankTotal": 4,
       "rankAuction": 3,
-      "rankPoloski": 3,
+      "rankPoloski": 4,
       "file": "04-melharucos",
       "rankViewers": 2
+    },
+    {
+      "name": "nenormova",
+      "total": 376789.19,
+      "auction": 287789.19,
+      "poloski": 89000,
+      "viewers": 2291,
+      "hours": 34.4,
+      "rate": 4.78,
+      "perHour": 10953.17,
+      "games": [
+        {
+          "title": "Cyberpunk 2077",
+          "auction": 36000,
+          "poloski": 55000
+        },
+        {
+          "title": "Frostpunk 2",
+          "auction": 145027.62,
+          "poloski": 34000
+        },
+        {
+          "title": "Hades",
+          "auction": 106761.57,
+          "poloski": 0
+        }
+      ],
+      "dropped": 145027.62,
+      "droppedGames": [
+        "Frostpunk 2"
+      ],
+      "rankTotal": 5,
+      "rankAuction": 4,
+      "rankPoloski": 6,
+      "file": "14-nenormova",
+      "rankViewers": 9
     },
     {
       "name": "KarmikKoala",
@@ -164,9 +200,9 @@
       ],
       "dropped": 0,
       "droppedGames": [],
-      "rankTotal": 5,
-      "rankAuction": 5,
-      "rankPoloski": 7,
+      "rankTotal": 6,
+      "rankAuction": 6,
+      "rankPoloski": 8,
       "file": "06-KarmikKoala",
       "rankViewers": 6
     },
@@ -206,42 +242,15 @@
           "poloski": 0
         }
       ],
-      "dropped": 0,
-      "droppedGames": [],
-      "rankTotal": 6,
-      "rankAuction": 7,
+      "dropped": 52083.33,
+      "droppedGames": [
+        "Silent Hill: Townfall"
+      ],
+      "rankTotal": 7,
+      "rankAuction": 8,
       "rankPoloski": 9,
       "file": "12-VJLinktopgamer",
       "rankViewers": 13
-    },
-    {
-      "name": "nenormova",
-      "total": 253527.62,
-      "auction": 181027.62,
-      "poloski": 72500,
-      "viewers": 2291,
-      "hours": 34.4,
-      "rate": 3.22,
-      "perHour": 7369.99,
-      "games": [
-        {
-          "title": "Cyberpunk 2077",
-          "auction": 36000,
-          "poloski": 55000
-        },
-        {
-          "title": "Frostpunk 2",
-          "auction": 145027.62,
-          "poloski": 17500
-        }
-      ],
-      "dropped": 0,
-      "droppedGames": [],
-      "rankTotal": 7,
-      "rankAuction": 9,
-      "rankPoloski": 6,
-      "file": "14-nenormova",
-      "rankViewers": 9
     },
     {
       "name": "Praden",
@@ -267,8 +276,8 @@
       "dropped": 0,
       "droppedGames": [],
       "rankTotal": 8,
-      "rankAuction": 6,
-      "rankPoloski": 11,
+      "rankAuction": 7,
+      "rankPoloski": 12,
       "file": "05-Praden",
       "rankViewers": 11
     },
@@ -297,19 +306,19 @@
       "droppedGames": [],
       "rankTotal": 9,
       "rankAuction": 12,
-      "rankPoloski": 4,
+      "rankPoloski": 5,
       "file": "10-Charmy_Games",
       "rankViewers": 10
     },
     {
       "name": "Arrowwoods",
-      "total": 216772.57,
+      "total": 233272.57,
       "auction": 184772.57,
-      "poloski": 32000,
+      "poloski": 48500,
       "viewers": 3072,
       "hours": 31.8,
-      "rate": 2.22,
-      "perHour": 6816.75,
+      "rate": 2.39,
+      "perHour": 7335.62,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -324,26 +333,26 @@
         {
           "title": "Assassin's Creed",
           "auction": 16056.54,
-          "poloski": 0
+          "poloski": 16500
         }
       ],
       "dropped": 0,
       "droppedGames": [],
       "rankTotal": 10,
-      "rankAuction": 8,
-      "rankPoloski": 13,
+      "rankAuction": 9,
+      "rankPoloski": 11,
       "file": "07-Arrowwoods",
       "rankViewers": 7
     },
     {
       "name": "AlinaRinRin",
-      "total": 205970.55,
+      "total": 214970.55,
       "auction": 141970.56,
-      "poloski": 64000,
+      "poloski": 73000,
       "viewers": 2300,
       "hours": 22.4,
-      "rate": 4,
-      "perHour": 9195.11,
+      "rate": 4.17,
+      "perHour": 9596.9,
       "games": [
         {
           "title": "Getting Over It with Bennett Foddy",
@@ -361,9 +370,9 @@
           "poloski": 30000
         },
         {
-          "title": "",
+          "title": "Cyberpunk 2077",
           "auction": 42808.22,
-          "poloski": 0
+          "poloski": 9000
         }
       ],
       "dropped": 31720,
@@ -372,7 +381,7 @@
       ],
       "rankTotal": 11,
       "rankAuction": 11,
-      "rankPoloski": 8,
+      "rankPoloski": 7,
       "file": "09-AlinaRinRin",
       "rankViewers": 8
     },
@@ -442,7 +451,7 @@
       "droppedGames": [],
       "rankTotal": 13,
       "rankAuction": 13,
-      "rankPoloski": 12,
+      "rankPoloski": 13,
       "file": "16-Dunduk",
       "rankViewers": 5
     },
@@ -511,10 +520,10 @@
     }
   ],
   "totals": {
-    "totalAll": 4232992.4,
-    "auctionAll": 3119992.43,
-    "poloskiAll": 1113000,
-    "mean": 282199.49,
+    "totalAll": 4448253.97,
+    "auctionAll": 3226754,
+    "poloskiAll": 1221500,
+    "mean": 296550.26,
     "median": 245684.39
   },
   "snap": {
