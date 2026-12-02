@@ -143,6 +143,13 @@ table.rank-cost .cellrate {
   color:#fff; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; font-size:14.5px;
 }
 table.rank-rank td:nth-child(3) { white-space:nowrap; }
+/* earn table (заработок за час) */
+table.rank-earn td:nth-child(3) { white-space:nowrap; }
+table.rank-earn .bar { display:inline-block; vertical-align:middle; width:180px; height:6px; }
+table.rank-earn .cellrate {
+  display:inline-block; vertical-align:middle; width:90px; margin-left:12px;
+  color:#fff; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; font-size:14.5px;
+}
 table.rank-rank .bar.teal { display:inline-block; vertical-align:middle; width:180px; }
 table.rank-rank .pct {
   display:inline-block; vertical-align:middle; width:52px; margin-left:10px;
