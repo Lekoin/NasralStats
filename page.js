@@ -138,7 +138,7 @@
   // Рейтинг по сумме (сортировка)
   var rankBody = document.getElementById("rank-body");
   var rankState = { key: "total", desc: true };
-  var COLS = ["name", "total", "share", "auction", "poloski", "viewers", "hours"];
+  var COLS = [null, "name", "share", "auction", "avgAuc", "poloski", "viewers", "hours", "total"];
 
   function headerCells() {
     var out = [];
@@ -151,6 +151,7 @@
   function valueOf(p, key) {
     if (key === "share") return sumAll ? p.total / sumAll : 0;
     if (key === "name") return String(p.name).toLowerCase();
+    if (key === "avgAuc") return (p.games && p.games.length) ? p.auction / p.games.length : 0;
     return Number(p[key]) || 0;
   }
 
@@ -180,10 +181,11 @@
       html += '<tr class="' + (placeNo <= 3 ? "m" + placeNo : "") + '">' +
         '<td class="num">' + placeNo + '</td>' +
 '<td class="who"><a href="streamer/' + p.file + '.html">' + p.name + '</a>' +
-                  '<span class="sub">' + fmt(p.total) + ' ₽ · ' + fmt(p.total / (p.viewers || 1)) + ' ₽ на зрителя · ср. за аук ' + fmt((p.games || []).length ? p.auction / p.games.length : 0) + ' ₽</span></td>' +
+                  '<span class="sub">' + fmt(p.total) + ' ₽ · ' + fmt(p.total / (p.viewers || 1)) + ' ₽ на зрителя</span></td>' +
         '<td class="barcell"><span class="bar teal" style="width:180px"><i style="width:' + Math.max((p.total / maxTotal) * 100, 1) + '%"></i></span>' +
           '<span class="pct">' + fdec(sumAll ? (p.total / sumAll) * 100 : 0) + '%</span></td>' +
         '<td class="r">' + fmt(p.auction) + '</td>' +
+        '<td class="r">' + fmt((p.games || []).length ? p.auction / p.games.length : 0) + '</td>' +
         '<td class="r">' + fmt(p.poloski) + '</td>' +
         '<td class="r">' + fmt(p.viewers) + '</td>' +
         '<td class="r">' + fdec(p.hours) + '</td>' +
