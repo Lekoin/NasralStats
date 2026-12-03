@@ -47,8 +47,13 @@ function shell({ title, head, body, extra }) {
   <div class="wrap">
     <a class="brand" href="${head}index.html">NASRAL <span>2026</span> · Донаты</a>
     <nav>
-      <a href="${head}index.html#cost">Стоимость зрителей</a>
+      <a href="${head}index.html#days">По датам</a>
+      <a href="${head}index.html#hours">По часам</a>
       <a href="${head}index.html#rank">Рейтинг по сумме</a>
+      <a href="${head}index.html#cost">Стоимость зрителей</a>
+      <a href="${head}index.html#earn">Заработок за час</a>
+      <a href="${head}auction.html">Все аукционы</a>
+      <a href="${head}compare.html">Сравнение</a>
       <a href="${head}index.html#players">Участники</a>
     </nav>
     <div class="top-date">${SNAP_STR}</div>

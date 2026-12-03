@@ -299,3 +299,24 @@ table.rank-allauc th.sorted { color:#f3f8f4; }
   .hourchart .hourbar-amt { display:none; }
   .hourchart .hourbar-label { font-size:9.5px; }
 }
+
+/* Сравнение стримеров */
+.cmp-pickers { display:flex; gap:16px; flex-wrap:wrap; margin:0 0 24px; }
+.cmp-pick { display:flex; flex-direction:column; gap:6px; font-size:11.5px; color:var(--dim); text-transform:uppercase; letter-spacing:.1em; }
+.cmp-pick select { background:#203139; color:#fff; border:1px solid #3b4c53; border-radius:10px; padding:10px 14px; font-size:15px; min-width:220px; font-family:inherit; }
+.cmp-pick select:focus { outline:none; border-color:#73907c; }
+table.rank-cmp td { font-size:14.5px; font-variant-numeric:tabular-nums; }
+table.rank-cmp td.cmp-win { color:var(--accent); font-weight:700; }
+
+/* Сравнение: подсветка компактной плашкой вокруг числа */
+table.rank-cmp td.cmp-1 { color:#8ff06a; font-weight:700; }
+table.rank-cmp td.cmp-2 { color:#ffd84a; font-weight:700; }
+table.rank-cmp td.cmp-3 { color:#ff6b6b; font-weight:700; }
+table.rank-cmp td.cmp-win { color:var(--accent); font-weight:700; }
+table.rank-cmp .cmp-pill { display:inline-block; padding:3px 11px; border-radius:9px; border:1px solid transparent; }
+table.rank-cmp td.cmp-1 .cmp-pill { background:rgba(143,240,106,.12); border-color:rgba(143,240,106,.35); }
+table.rank-cmp td.cmp-2 .cmp-pill { background:rgba(255,216,74,.12); border-color:rgba(255,216,74,.35); }
+table.rank-cmp td.cmp-3 .cmp-pill { background:rgba(255,107,107,.12); border-color:rgba(255,107,107,.35); }
+table.rank-cmp td.cmp-win .cmp-pill { background:rgba(186,238,142,.12); border-color:rgba(186,238,142,.35); }
+/* Сравнение: итоговая строка */
+table.rank-cmp tr.cmp-summary td { border-top:2px solid rgba(255,255,255,.14); background:rgba(255,255,255,.025); font-weight:650; }
