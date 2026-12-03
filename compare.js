@@ -42,7 +42,7 @@
     { label: "₽ за час зрителя", get: function (p) { return p.rate === null ? 0 : p.rate; }, kind: "dec2", suf: " ₽" },
     { label: "₽ за час эфира", get: function (p) { return p.perHour === null ? 0 : p.perHour; }, kind: "int", suf: " ₽" },
     { label: "Дропнуто игр", get: function (p) { return p.dropped || 0; }, kind: "int", suf: " ₽", better: "low" },
-    { label: "Аукционов (игр)", get: function (p) { return (p.games || []).length; }, kind: "int", suf: "" }
+    { label: "Количество аукционов", get: function (p) { return (window.AUCTIONS ? window.AUCTIONS.filter(function (x) { return x.who === p.name; }).length : (p.games || []).length); }, kind: "int", suf: "" }
   ];
 
   function cellStr(row, v) {

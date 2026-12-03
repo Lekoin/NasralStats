@@ -101,7 +101,7 @@ function personPage(p) {
     const isBest = !droppped && g.auction === Math.max.apply(null, games.filter((x) => !(p.droppedGames || []).some((t) => String(t).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase() === String(x.title).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase())).map((x) => x.auction));
     const cls = droppped ? " dropped" : (isBest ? " best" : "");
     return `
-        <div class="gamerow${cls}"><span>${esc(g.title)}${droppped ? ' <em class="drop-tag">дроп</em>' : (isBest ? ' <em class="best-tag">лучшая</em>' : "")}</span>
+        <div class="gamerow${cls}"><span>${esc(g.title && g.title.trim() ? g.title : "Игра без названия")}${droppped ? ' <em class="drop-tag">дроп</em>' : (isBest ? ' <em class="best-tag">лучшая</em>' : "")}</span>
           <b>${fmt(g.auction)} ₽</b>
           <i>${fmt(p.auction ? (g.auction / p.auction) * 100 : 0)}%</i></div>
         <div class="gamerow sub2"><span>полоски</span><b>${fmt(g.poloski)} ₽</b><i>${fmt(p.poloski ? (g.poloski / p.poloski) * 100 : 0)}%</i></div>`;
