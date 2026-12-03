@@ -128,6 +128,14 @@ async function main() {
   const snapLabel = today.getDate() + " " + MONTHS[today.getMonth()];
 
   // Аукционы по часам (из аукционы - аукционы.csv), без 30.11 19:00
+  const gameKey = (w, g) => String(w).trim().toLowerCase() + "|" + String(g).replace(/[\u200b\u200c\u200d\u200e\u200f\ufeff\u00a0]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  const sumByGame = new Map();
+  for (const per of PEOPLE) for (const gm of (per.games || [])) sumByGame.set(gameKey(per.name, gm.title), gm.auction);
+  function auctionSum(r) {
+    const k = gameKey(r[0], r[1]);
+    if (sumByGame.has(k)) return sumByGame.get(k);
+    return Math.round((Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0) * 100) / 100;
+  }
   function computeHours() {
     const p = path.join(SITE, "..", "аукционы - аукционы.csv");
     if (!fs.existsSync(p)) return [];
@@ -143,7 +151,7 @@ async function main() {
     const normD = (s) => { const a = String(s).trim().split("."); return String(Number(a[0])).padStart(2, "0") + "." + String(Number(a[1])).padStart(2, "0"); };
     const byHour = {};
     for (const r of rows2) {
-      const sum = Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0;
+      const sum = auctionSum(r);
       const d = normD(r[3]);
       const h = Number(String(r[4]).trim().split(":")[0]);
       if (d === "30.11" && h === 19) continue;
@@ -169,7 +177,7 @@ async function main() {
     const normD = (s) => { const a = String(s).trim().split("."); return String(Number(a[0])).padStart(2, "0") + "." + String(Number(a[1])).padStart(2, "0"); };
     const byDay = {};
     for (const r of rows2) {
-      const sum = Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0;
+      const sum = auctionSum(r);
       const d = normD(r[3]);
       if (!byDay[d]) byDay[d] = { sum: 0, n: 0 };
       byDay[d].sum += sum; byDay[d].n++;
@@ -198,7 +206,7 @@ async function main() {
     return rows2.map((r) => ({
       who: String(r[0]).trim(),
       game: String(r[1]).replace(/[\u200b\u200c\u200d\ufeff]/g, "").trim(),
-      sum: Math.round((Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0) * 100) / 100,
+      sum: auctionSum(r),
       date: normD(r[3]),
       time: normT(r[4]),
       file: fileBy.get(String(r[0]).trim()) || "",

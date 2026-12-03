@@ -426,13 +426,13 @@
     },
     {
       "name": "AlinaRinRin",
-      "total": 291252.6,
+      "total": 296252.6,
       "auction": 193252.61,
-      "poloski": 98000,
+      "poloski": 103000,
       "viewers": 2445,
       "hours": 38,
-      "rate": 3.13,
-      "perHour": 7664.54,
+      "rate": 3.19,
+      "perHour": 7796.12,
       "games": [
         {
           "title": "Getting Over It with Bennett Foddy",
@@ -457,7 +457,7 @@
         {
           "title": "Dawg Game",
           "auction": 51282.05,
-          "poloski": 4000
+          "poloski": 9000
         }
       ],
       "dropped": 31720,
@@ -496,8 +496,10 @@
           "poloski": 71500
         }
       ],
-      "dropped": 0,
-      "droppedGames": [],
+      "dropped": 43290.04,
+      "droppedGames": [
+        "Need for Speed: Most Wanted"
+      ],
       "rankTotal": 12,
       "rankAuction": 14,
       "rankPoloski": 6,
@@ -625,10 +627,10 @@
     }
   ],
   "totals": {
-    "totalAll": 6952246.91,
+    "totalAll": 6957246.91,
     "auctionAll": 5075746.97,
-    "poloskiAll": 1876500,
-    "mean": 463483.13,
+    "poloskiAll": 1881500,
+    "mean": 463816.46,
     "median": 405479.95
   },
   "snap": {

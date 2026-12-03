@@ -26,8 +26,8 @@
   fill(selB, false);
   fill(selC, true);
 
-  selA.value = sorted[0] ? sorted[0].name : "";
-  selB.value = sorted[1] ? sorted[1].name : (sorted[0] ? sorted[0].name : "");
+  selA.value = byName["nenormova"] ? "nenormova" : (sorted[0] ? sorted[0].name : "");
+  selB.value = byName["AlinaRinRin"] ? "AlinaRinRin" : (sorted[1] ? sorted[1].name : "");
   selC.value = "";
 
   function avgAuc(p) { return (p.games && p.games.length) ? p.auction / p.games.length : 0; }
