@@ -5,10 +5,10 @@
       "total": 1220165,
       "auction": 964165,
       "poloski": 256000,
-      "viewers": 19438,
-      "hours": 36.1,
-      "rate": 1.74,
-      "perHour": 33799.58,
+      "viewers": 19542,
+      "hours": 44.8,
+      "rate": 1.39,
+      "perHour": 27235.83,
       "games": [
         {
           "title": "Dawg Game",
@@ -49,10 +49,10 @@
       "total": 879807.41,
       "auction": 640807.42,
       "poloski": 239000,
-      "viewers": 5139,
-      "hours": 33.5,
-      "rate": 5.11,
-      "perHour": 26262.91,
+      "viewers": 5757,
+      "hours": 39.6,
+      "rate": 3.86,
+      "perHour": 22217.36,
       "games": [
         {
           "title": "The Mercury Man",
@@ -81,17 +81,17 @@
       "rankAuction": 2,
       "rankPoloski": 2,
       "file": "02-Dawgonosik",
-      "rankViewers": 3
+      "rankViewers": 2
     },
     {
       "name": "GLADVALAKAS",
       "total": 689112.43,
       "auction": 516612.43,
       "poloski": 172500,
-      "viewers": 4555,
-      "hours": 45.5,
-      "rate": 3.32,
-      "perHour": 15145.33,
+      "viewers": 4595,
+      "hours": 49.4,
+      "rate": 3.04,
+      "perHour": 13949.64,
       "games": [
         {
           "title": "XCOM: Enemy Unknown",
@@ -127,10 +127,10 @@
       "total": 580304.19,
       "auction": 384804.2,
       "poloski": 195500,
-      "viewers": 5699,
-      "hours": 49.1,
-      "rate": 2.07,
-      "perHour": 11818.82,
+      "viewers": 5431,
+      "hours": 58,
+      "rate": 1.84,
+      "perHour": 10005.24,
       "games": [
         {
           "title": "Carmageddon TDR 2000",
@@ -164,17 +164,17 @@
       "rankAuction": 5,
       "rankPoloski": 3,
       "file": "04-melharucos",
-      "rankViewers": 2
+      "rankViewers": 3
     },
     {
       "name": "KarmikKoala",
       "total": 512589.02,
       "auction": 420589.03,
       "poloski": 92000,
-      "viewers": 3063,
-      "hours": 48.9,
-      "rate": 3.42,
-      "perHour": 10482.39,
+      "viewers": 3144,
+      "hours": 57.8,
+      "rate": 2.82,
+      "perHour": 8868.32,
       "games": [
         {
           "title": "Prince of Persia: The Two Thrones",
@@ -215,10 +215,10 @@
       "total": 439801.13,
       "auction": 323801.14,
       "poloski": 116000,
-      "viewers": 1756,
-      "hours": 52,
-      "rate": 4.82,
-      "perHour": 8457.71,
+      "viewers": 1816,
+      "hours": 54.5,
+      "rate": 4.44,
+      "perHour": 8069.75,
       "games": [
         {
           "title": "Assassin's Creed: Unity",
@@ -264,17 +264,17 @@
       "rankAuction": 6,
       "rankPoloski": 8,
       "file": "12-VJLinktopgamer",
-      "rankViewers": 13
+      "rankViewers": 12
     },
     {
       "name": "nenormova",
       "total": 410789.19,
       "auction": 287789.19,
       "poloski": 123000,
-      "viewers": 2247,
-      "hours": 39.9,
-      "rate": 4.58,
-      "perHour": 10295.47,
+      "viewers": 2153,
+      "hours": 48.9,
+      "rate": 3.9,
+      "perHour": 8400.6,
       "games": [
         {
           "title": "Cyberpunk 2077",
@@ -308,9 +308,9 @@
       "auction": 261479.95,
       "poloski": 144000,
       "viewers": 1800,
-      "hours": 35,
-      "rate": 6.44,
-      "perHour": 11585.14,
+      "hours": 39,
+      "rate": 5.78,
+      "perHour": 10396.92,
       "games": [
         {
           "title": "How to Fish",
@@ -344,17 +344,17 @@
       "rankAuction": 9,
       "rankPoloski": 5,
       "file": "10-Charmy_Games",
-      "rankViewers": 12
+      "rankViewers": 13
     },
     {
       "name": "Praden",
       "total": 361043.12,
       "auction": 285043.13,
       "poloski": 76000,
-      "viewers": 2028,
-      "hours": 43.1,
-      "rate": 4.13,
-      "perHour": 8376.87,
+      "viewers": 2104,
+      "hours": 51,
+      "rate": 3.36,
+      "perHour": 7079.28,
       "games": [
         {
           "title": "LEGO Batman: Legacy of the Dark Knight",
@@ -383,17 +383,17 @@
       "rankAuction": 8,
       "rankPoloski": 12,
       "file": "05-Praden",
-      "rankViewers": 11
+      "rankViewers": 10
     },
     {
       "name": "Arrowwoods",
       "total": 298810.58,
       "auction": 233310.58,
       "poloski": 65500,
-      "viewers": 2998,
-      "hours": 47.3,
-      "rate": 2.11,
-      "perHour": 6317.35,
+      "viewers": 2947,
+      "hours": 51.4,
+      "rate": 1.97,
+      "perHour": 5813.44,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -429,10 +429,10 @@
       "total": 291252.6,
       "auction": 193252.61,
       "poloski": 98000,
-      "viewers": 2320,
-      "hours": 29.3,
-      "rate": 4.28,
-      "perHour": 9940.36,
+      "viewers": 2445,
+      "hours": 38,
+      "rate": 3.13,
+      "perHour": 7664.54,
       "games": [
         {
           "title": "Getting Over It with Bennett Foddy",
@@ -465,7 +465,7 @@
         "Getting Over It with Bennett Foddy"
       ],
       "rankTotal": 11,
-      "rankAuction": 11,
+      "rankAuction": 12,
       "rankPoloski": 9,
       "file": "09-AlinaRinRin",
       "rankViewers": 8
@@ -475,10 +475,10 @@
       "total": 247190.73,
       "auction": 111690.73,
       "poloski": 135500,
-      "viewers": 1561,
-      "hours": 41.5,
-      "rate": 3.82,
-      "perHour": 5956.4,
+      "viewers": 1501,
+      "hours": 50.6,
+      "rate": 3.25,
+      "perHour": 4885.19,
       "games": [
         {
           "title": "Postal 2",
@@ -509,10 +509,10 @@
       "total": 247185.27,
       "auction": 160685.27,
       "poloski": 86500,
-      "viewers": 4363,
-      "hours": 24,
-      "rate": 2.36,
-      "perHour": 10299.39,
+      "viewers": 4582,
+      "hours": 28.8,
+      "rate": 1.87,
+      "perHour": 8582.82,
       "games": [
         {
           "title": "Level Devil",
@@ -540,13 +540,13 @@
     },
     {
       "name": "ViktorZu",
-      "total": 198006.47,
-      "auction": 163506.47,
+      "total": 228472.47,
+      "auction": 193972.47,
       "poloski": 34500,
-      "viewers": 1011,
-      "hours": 39.1,
-      "rate": 5.01,
-      "perHour": 5064.1,
+      "viewers": 996,
+      "hours": 48.1,
+      "rate": 4.77,
+      "perHour": 4749.95,
       "games": [
         {
           "title": "Inscryption",
@@ -567,6 +567,11 @@
           "title": "Sleeping Dogs",
           "auction": 52189.47,
           "poloski": 12500
+        },
+        {
+          "title": "Война против всех",
+          "auction": 30466,
+          "poloski": 0
         }
       ],
       "dropped": 51229.51,
@@ -574,7 +579,7 @@
         "The End Is Nigh"
       ],
       "rankTotal": 14,
-      "rankAuction": 12,
+      "rankAuction": 11,
       "rankPoloski": 15,
       "file": "11-ViktorZu",
       "rankViewers": 15
@@ -616,14 +621,14 @@
       "rankAuction": 15,
       "rankPoloski": 14,
       "file": "15-Lasqa",
-      "rankViewers": 10
+      "rankViewers": 11
     }
   ],
   "totals": {
-    "totalAll": 6921780.91,
-    "auctionAll": 5045280.97,
+    "totalAll": 6952246.91,
+    "auctionAll": 5075746.97,
     "poloskiAll": 1876500,
-    "mean": 461452.06,
+    "mean": 463483.13,
     "median": 405479.95
   },
   "snap": {
