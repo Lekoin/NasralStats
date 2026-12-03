@@ -287,3 +287,15 @@ footer code { background:#203139; border:1px solid #3b4c53; border-radius:6px; p
 table.rank-allauc td:nth-child(3) { color:var(--soft); }
 table.rank-allauc td:nth-child(4), table.rank-allauc td:nth-child(5) { color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap; }
 table.rank-allauc th.sorted { color:#f3f8f4; }
+
+/* Часы: все столбики по ширине, без горизонтальной прокрутки */
+.hourchart { overflow-x:visible; gap:6px; }
+.hourchart::-webkit-scrollbar { height:0; display:none; }
+.hourchart .hourbar-wrap { flex:1 1 0; min-width:0; }
+.hourchart .hourbar-track { width:100%; max-width:46px; }
+.hourchart .hourbar-amt { font-size:11px; }
+.hourchart .hourbar-label { font-size:11px; }
+@media (max-width:640px){
+  .hourchart .hourbar-amt { display:none; }
+  .hourchart .hourbar-label { font-size:9.5px; }
+}

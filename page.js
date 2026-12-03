@@ -93,7 +93,7 @@
         '<div class="hourbar-amt">' + fmt(x.sum) + ' ₽</div>' +
         '<div class="hourbar-track"><div class="hourbar" style="height:' + heightPct + '%"></div></div>' +
         '<div class="hourbar-label">' + x.d + '</div>' +
-        '<div class="hourbar-note">' + x.n + ' ауд.</div>' +
+        '<div class="hourbar-note">' + x.n + ' аук.</div>' +
         '</div>';
     }).join("");
   }
