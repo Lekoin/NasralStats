@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все аукционы · NASRAL 2026</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="shared.css?v=24">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">NASRAL <span>2026</span> · Донаты</a>
+    <nav>
+      <a href="index.html#days">По датам</a>
+      <a href="index.html#hours">По часам</a>
+      <a href="index.html#rank">Рейтинг по сумме</a>
+      <a href="index.html#cost">Стоимость зрителей</a>
+      <a href="index.html#earn">Заработок за час</a>
+      <a href="auction.html">Все аукционы</a>
+      <a href="index.html#players">Участники</a>
+    </nav>
+    <div class="top-date">2 декабря · день 2 · снимок 02.12.2026</div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:34px;padding-bottom:60px;">
+  <h2 style="font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-.03em;margin:0 0 10px;">Все <span class="accent">аукционы</span></h2>
+  <p class="lead" style="max-width:760px;color:var(--muted);line-height:1.65;margin:0 0 22px;">
+    Полный список аукционов за игры. Клик по заголовку — сортировка по столбцу, повторный клик — в обратную сторону.
+  </p>
+  <table class="rank rank-allauc">
+    <thead><tr>
+      <th>№</th>
+      <th class="sortable" data-key="who">Участник</th>
+      <th class="sortable" data-key="game">Игра</th>
+      <th class="sortable r" data-key="date">Дата</th>
+      <th class="sortable r" data-key="time">Время</th>
+      <th class="sortable r" data-key="sum">Аукцион</th>
+    </tr></thead>
+    <tbody id="allauc-body"></tbody>
+  </table>
+</main>
+
+<footer>
+  <div class="wrap">
+    Источник сумм: <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/1PkFp20_mqQ2_bf9w5qaOl07idDA2fJUuZpq6kYdEblQ/edit?usp=sharing" target="_blank" rel="noopener">Google Таблица</a>.<br>
+    Связь: <a class="sheet-link" href="mailto:lekoinz@proton.me">lekoinz@proton.me</a>
+  </div>
+</footer>
+
+<script src="data.js?v=24"></script>
+<script src="auction.js?v=24"></script>
+</body>
+</html>

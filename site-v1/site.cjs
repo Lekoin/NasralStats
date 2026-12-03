@@ -179,11 +179,39 @@ async function main() {
   }
   const DAYS = computeDays();
 
+  // Полный список аукционов с датой/временем для страницы рейтинга
+  function computeAuctions() {
+    const p = path.join(SITE, "..", "аукционы - аукционы.csv");
+    if (!fs.existsSync(p)) return [];
+    const txt = fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
+    const rr = []; let row = [], f = "", q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) { if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else { if (c === '"') q = true; else if (c === ',') { row.push(f); f = ""; } else if (c === '\n') { row.push(f); f = ""; rr.push(row); row = []; } else if (c === '\r') {} else f += c; }
+    }
+    if (f.length || row.length) { row.push(f); rr.push(row); }
+    const rows2 = rr.filter((r) => r.length > 1 && r[0].trim()).slice(1);
+    const normD = (s) => { const a = String(s).trim().split("."); return String(Number(a[0])).padStart(2, "0") + "." + String(Number(a[1])).padStart(2, "0"); };
+    const normT = (s) => { const a = String(s).trim().split(":"); return String(Number(a[0])).padStart(2, "0") + ":" + String(Number(a[1] || 0)).padStart(2, "0"); };
+    const fileBy = new Map(PEOPLE.map((x) => [String(x.name), x.file]));
+    return rows2.map((r) => ({
+      who: String(r[0]).trim(),
+      game: String(r[1]).replace(/[\u200b\u200c\u200d\ufeff]/g, "").trim(),
+      sum: Math.round((Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0) * 100) / 100,
+      date: normD(r[3]),
+      time: normT(r[4]),
+      file: fileBy.get(String(r[0]).trim()) || "",
+    }));
+  }
+  const AUCTIONS = computeAuctions();
+
   const dataJs = "window.PEOPLE = [\n" + rows.join(",\n") + "\n];\n" +
     "window.TOTALS = " + JSON.stringify(totals) + ";\n" +
     "window.COST_SLIDE = " + JSON.stringify(costFile) + ";\n" +
     "window.HOURS = " + JSON.stringify(HOURS) + ";\n" +
     "window.DAYS = " + JSON.stringify(DAYS) + ";\n" +
+    "window.AUCTIONS = " + JSON.stringify(AUCTIONS) + ";\n" +
     "window.SNAP = { date: " + JSON.stringify(snapDate) + ", label: " + JSON.stringify(snapLabel) + ", day: " + snapDay + " };\n";
   fs.writeFileSync(path.join(SITE, "data.js"), dataJs, "utf8");
 

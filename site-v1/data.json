@@ -2,13 +2,13 @@
   "PEOPLE": [
     {
       "name": "Maddyson",
-      "total": 820565,
-      "auction": 621565,
-      "poloski": 199000,
+      "total": 1169165,
+      "auction": 964165,
+      "poloski": 205000,
       "viewers": 19595,
       "hours": 31.9,
-      "rate": 1.31,
-      "perHour": 25723.04,
+      "rate": 1.87,
+      "perHour": 36650.94,
       "games": [
         {
           "title": "Dawg Game",
@@ -28,6 +28,11 @@
         {
           "title": "I Am Your Beast",
           "auction": 212814,
+          "poloski": 6000
+        },
+        {
+          "title": "Sleeping Dogs",
+          "auction": 342600,
           "poloski": 0
         }
       ],
@@ -448,13 +453,13 @@
     },
     {
       "name": "OZON689GAMES3",
-      "total": 172333.73,
-      "auction": 108333.73,
+      "total": 175690.73,
+      "auction": 111690.73,
       "poloski": 64000,
       "viewers": 1554,
       "hours": 37.8,
-      "rate": 2.93,
-      "perHour": 4559.09,
+      "rate": 2.99,
+      "perHour": 4647.9,
       "games": [
         {
           "title": "Postal 2",
@@ -468,7 +473,7 @@
         },
         {
           "title": "Dispatch",
-          "auction": 38154.61,
+          "auction": 41511.61,
           "poloski": 0
         }
       ],
@@ -545,10 +550,10 @@
     }
   ],
   "totals": {
-    "totalAll": 4952304.95,
-    "auctionAll": 3640804.99,
-    "poloskiAll": 1311500,
-    "mean": 330153.66,
+    "totalAll": 5304261.95,
+    "auctionAll": 3986761.99,
+    "poloskiAll": 1317500,
+    "mean": 353617.46,
     "median": 260398.78
   },
   "snap": {

@@ -57,7 +57,8 @@ function shell({ title, head, body, extra }) {
 ${body}
 <footer><div class="wrap">
   Источник сумм: Google Таблица · Онлайн: Twitch — SullyGnome, Kick — StreamerStats.<br>
-  Сборка: <code>out\\2026-12-01_22-29-33</code> · страницы собраны скриптом <code>site.cjs</code>.
+  Сборка: <code>out\\2026-12-01_22-29-33</code> · страницы собраны скриптом <code>site.cjs</code>.<br>
+  Связь: <a class="sheet-link" href="mailto:lekoinz@proton.me">lekoinz@proton.me</a>
 </div></footer>
 ${extra || ""}
 </body>

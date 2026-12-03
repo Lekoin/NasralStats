@@ -44,7 +44,7 @@ header.top {
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
-header.top .wrap { display:flex; align-items:center; gap:28px; height:72px; }
+header.top .wrap { display:flex; align-items:center; flex-wrap:wrap; gap:10px 22px; min-height:64px; padding-top:10px; padding-bottom:10px; }
 .brand {
   display:flex; align-items:center; gap:12px;
   font-weight:650; letter-spacing:-.02em; font-size:15px; color:var(--ink);
@@ -57,7 +57,7 @@ header.top .wrap { display:flex; align-items:center; gap:28px; height:72px; }
   font-weight:800; letter-spacing:-2px; font-size:18px;
 }
 .brand span { color:var(--accent); }
-nav { display:flex; gap:10px; font-size:14px; flex-wrap:wrap; }
+nav { display:flex; gap:8px; font-size:13.5px; flex-wrap:wrap; }
 nav a {
   color:var(--ink); padding:8px 14px; border-radius:10px;
   background:#203139; border:1px solid #3b4c53; transition:background .15s,border-color .15s;
@@ -282,3 +282,8 @@ footer code { background:#203139; border:1px solid #3b4c53; border-radius:6px; p
 
 .daychart { display:flex; gap:18px; align-items:flex-end; overflow-x:auto; padding:6px 2px 14px; }
 .hourbar-note { font-size:11px; color:var(--dim); margin-top:2px; }
+
+/* Все аукционы */
+table.rank-allauc td:nth-child(3) { color:var(--soft); }
+table.rank-allauc td:nth-child(4), table.rank-allauc td:nth-child(5) { color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap; }
+table.rank-allauc th.sorted { color:#f3f8f4; }
