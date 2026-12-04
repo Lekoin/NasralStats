@@ -1,4 +1,7 @@
 (function () {
+  var SNAP = window.SNAP || {};
+  var snapBlock = document.querySelector(".top-date");
+  if (snapBlock && SNAP.date) snapBlock.textContent = SNAP.label + " · день " + SNAP.day + " · снимок " + SNAP.date;
   var PEOPLE = (window.PEOPLE || []).slice();
   var fmt = function (n) { return Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " "); };
   var fdec = function (n, d) { return Number(n).toFixed(d === undefined ? 1 : d).replace(".", ","); };

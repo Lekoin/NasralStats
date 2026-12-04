@@ -1,4 +1,7 @@
 (function () {
+  var SNAP = window.SNAP || {};
+  var snapBlock = document.querySelector(".top-date");
+  if (snapBlock && SNAP.date) snapBlock.textContent = SNAP.label + " · день " + SNAP.day + " · снимок " + SNAP.date;
   var fmt = function (n) { return Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " "); };
   var AUCTIONS = (window.AUCTIONS || []).slice();
 
