@@ -66,6 +66,7 @@ ${body}
   Связь: <a class="sheet-link" href="mailto:lekoinz@proton.me">lekoinz@proton.me</a>
 </div></footer>
 ${extra || ""}
+<script src="counter.js?v=1" defer></script>
 </body>
 </html>`;
 }
