@@ -74,7 +74,7 @@
     hourchart.innerHTML = HOURS.map(function (x) {
       var hh = (x.h < 10 ? "0" : "") + x.h;
       var heightPct = Math.max((x.sum / maxH) * 100, 2);
-      return '<div class="hourbar-wrap">' +
+      return '<div class="hourbar-wrap" title="' + hh + ':00 · ' + fmt(x.sum) + ' ₽">' +
         '<div class="hourbar-amt">' + fmt(x.sum) + '</div>' +
         '<div class="hourbar-track"><div class="hourbar" style="height:' + heightPct + '%"></div></div>' +
         '<div class="hourbar-label">' + hh + ':00</div>' +
@@ -89,7 +89,7 @@
     var maxD = Math.max.apply(null, DAYS.map(function (x) { return x.sum; })) || 1;
     daychart.innerHTML = DAYS.map(function (x) {
       var heightPct = Math.max((x.sum / maxD) * 100, 2);
-      return '<div class="hourbar-wrap">' +
+      return '<div class="hourbar-wrap" title="' + x.d + ' · ' + fmt(x.sum) + ' ₽ · ' + x.n + ' аук.">' +
         '<div class="hourbar-amt">' + fmt(x.sum) + ' ₽</div>' +
         '<div class="hourbar-track"><div class="hourbar" style="height:' + heightPct + '%"></div></div>' +
         '<div class="hourbar-label">' + x.d + '</div>' +
