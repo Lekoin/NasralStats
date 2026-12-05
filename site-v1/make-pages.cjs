@@ -8,6 +8,13 @@ const TOTALS = DATA.totals;
 const SNAP = DATA.snap || { date: "01.12.2026", label: "1 декабря", day: 2 };
 const SNAP_STR = SNAP.label + " · день " + SNAP.day + " · снимок " + SNAP.date;
 
+const plural = (n, one, few, many) => {
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  if (b === 1) return one;
+  return many;
+};
 const fmt = (n) => Math.round(n).toLocaleString("ru-RU").replace(/\u00a0/g, " ");
 const fdec = (n, d = 1) => Number(n).toFixed(d).replace(".", ",");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -39,7 +46,7 @@ function shell({ title, head, body, extra }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<link rel="stylesheet" href="${head}shared.css?v=34">
+<link rel="stylesheet" href="${head}shared.css?v=55">
 <link rel="icon" type="image/svg+xml" href="${head}favicon.svg">
 </head>
 <body class="detail">
@@ -62,7 +69,6 @@ function shell({ title, head, body, extra }) {
 ${body}
 <footer><div class="wrap">
   Источник сумм: Google Таблица · Онлайн: Twitch — SullyGnome, Kick — StreamerStats.<br>
-  Сборка: <code>out\\2026-12-01_22-29-33</code> · страницы собраны скриптом <code>site.cjs</code>.<br>
   Связь: <a class="sheet-link" href="mailto:lekoinz@proton.me">lekoinz@proton.me</a>
 </div></footer>
 ${extra || ""}
@@ -136,38 +142,39 @@ function personPage(p) {
   </div>
 
   <div class="cols">
+    <div class="col">
     <section class="panel">
-      <h3>Положение в таблице</h3>
-      <div class="rankrow"><span>По сумме</span><b>${rank} / ${PEOPLE.length}</b>${bar(p.total / leader.total)}<i class="hint">лидер: ${fmt(leader.total)} ₽</i></div>
-      <div class="rankrow"><span>По аукциону</span><b>${p.rankAuction || rankAuction.indexOf(p.name) + 1} / ${PEOPLE.length}</b>${bar(p.auction / maxAuction)}<i class="hint">лучший: ${fmt(maxAuction)} ₽</i></div>
-      <div class="rankrow"><span>По полоскам</span><b>${p.rankPoloski || rankPoloski.indexOf(p.name) + 1} / ${PEOPLE.length}</b>${bar(p.poloski / maxPoloski)}<i class="hint">лучший: ${fmt(maxPoloski)} ₽</i></div>
-      <p class="note">${noStreamers.length ? noStreamers.map((n) => `<a href="${(PEOPLE.find((x) => x.name === n) || {}).file}.html">${esc(n)}</a>`).join(", ") + " ещё не стримил(и) — 0 ₽ по аукционам" : ""}</p>
-    </section>
-
+          <h3>Положение в таблице</h3>
+          <div class="rankrow"><span>По сумме</span><b>${rank} / ${PEOPLE.length}</b>${bar(p.total / leader.total)}<i class="hint">лидер: ${fmt(leader.total)} ₽</i></div>
+          <div class="rankrow"><span>По аукциону</span><b>${p.rankAuction || rankAuction.indexOf(p.name) + 1} / ${PEOPLE.length}</b>${bar(p.auction / maxAuction)}<i class="hint">лучший: ${fmt(maxAuction)} ₽</i></div>
+          <div class="rankrow"><span>По полоскам</span><b>${p.rankPoloski || rankPoloski.indexOf(p.name) + 1} / ${PEOPLE.length}</b>${bar(p.poloski / maxPoloski)}<i class="hint">лучший: ${fmt(maxPoloski)} ₽</i></div>
+          <p class="note">${noStreamers.length ? noStreamers.map((n) => `<a href="${(PEOPLE.find((x) => x.name === n) || {}).file}.html">${esc(n)}</a>`).join(", ") + " ещё не стримил(и) — 0 ₽ по аукционам" : ""}</p>
+        </section>
     <section class="panel">
-      <h3>Из чего сложилась сумма</h3>
-      <div class="split">
-        <div><b>${fmt(p.auction)} ₽</b><span>аукцион · ${fmt(aucShare * 100)}%</span></div>
-        <div><b class="red">${fmt(p.poloski)} ₽</b><span>полоски · ${fmt(polShare * 100)}%</span></div>
-      </div>
-      <div class="stack"><i style="width:${Math.max(aucShare * 100, 0)}%"></i><i class="red" style="width:${Math.max(polShare * 100, 0)}%"></i></div>
-      <div class="gametable">${gameRows || '<div class="gamerow"><span>Игр пока нет</span><b>0 ₽</b><i>0%</i></div>'}</div>
-      <p class="note">${games.length} ${games.length === 1 ? "аукцион" : "аукциона"} · в среднем ${fmt(gamesAvg)} ₽ за аукцион</p>
-    </section>
-
+          <h3>На фоне остальных</h3>
+          <div class="rankrow"><span>Лидер · <a href="${leader.file}.html">${esc(leader.name)}</a></span><b>${fmt(leader.total)} ₽</b>${bar(leader.total / leader.total)}<i class="hint">${rel(leader.total)}</i></div>
+          <div class="rankrow"><span>Среднее на участника</span><b>${fmt(mean)} ₽</b>${bar(mean / leader.total)}<i class="hint">${rel(mean)}</i></div>
+          <div class="rankrow"><span>Медиана</span><b>${fmt(median)} ₽</b>${bar(median / leader.total)}<i class="hint">${rel(median)}</i></div>
+          <div class="rankrow me"><span><a href="${p.file}.html">${esc(p.name)}</a></span><b>${fmt(p.total)} ₽</b>${bar(p.total / leader.total, "red")}<i class="hint">×1,0</i></div>
+        </section>
     <section class="panel">
-      <h3>На фоне остальных</h3>
-      <div class="rankrow"><span>Лидер · <a href="${leader.file}.html">${esc(leader.name)}</a></span><b>${fmt(leader.total)} ₽</b>${bar(leader.total / leader.total)}<i class="hint">${rel(leader.total)}</i></div>
-      <div class="rankrow"><span>Среднее на участника</span><b>${fmt(mean)} ₽</b>${bar(mean / leader.total)}<i class="hint">${rel(mean)}</i></div>
-      <div class="rankrow"><span>Медиана</span><b>${fmt(median)} ₽</b>${bar(median / leader.total)}<i class="hint">${rel(median)}</i></div>
-      <div class="rankrow me"><span><a href="${p.file}.html">${esc(p.name)}</a></span><b>${fmt(p.total)} ₽</b>${bar(p.total / leader.total, "red")}<i class="hint">×1,0</i></div>
-    </section>
-
+          <h3>Рядом в таблице</h3>
+          ${neighbourRows}
+          <p class="note">${gapNote}</p>
+        </section>
+    </div>
+    <div class="col">
     <section class="panel">
-      <h3>Рядом в таблице</h3>
-      ${neighbourRows}
-      <p class="note">${gapNote}</p>
-    </section>
+          <h3>Из чего сложилась сумма</h3>
+          <div class="split">
+            <div><b>${fmt(p.auction)} ₽</b><span>аукцион · ${fmt(aucShare * 100)}%</span></div>
+            <div><b class="red">${fmt(p.poloski)} ₽</b><span>полоски · ${fmt(polShare * 100)}%</span></div>
+          </div>
+          <div class="stack"><i style="width:${Math.max(aucShare * 100, 0)}%"></i><i class="red" style="width:${Math.max(polShare * 100, 0)}%"></i></div>
+          <div class="gametable">${gameRows || '<div class="gamerow"><span>Игр пока нет</span><b>0 ₽</b><i>0%</i></div>'}</div>
+          <p class="note">${games.length} ${plural(games.length, "аукцион", "аукциона", "аукционов")} · в среднем ${fmt(gamesAvg)} ₽ за аукцион</p>
+        </section>
+    </div>
   </div>
 
   <section class="panel wide">
