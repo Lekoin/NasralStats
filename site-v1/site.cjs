@@ -20,7 +20,7 @@ async function main() {
   const dropPath = path.join(SITE, "..", "дропы.csv");
   const dropsMap = new Map();
   if (fs.existsSync(dropPath)) {
-    const norm = (x) => String(x).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase();
+    const norm = (x) => String(x).replace(/\u200b|\u200c|\u200d|\u200e|\u200f|\u2060|\u00a0|\ufeff/g, "").trim().toLowerCase();
     const dl = fs.readFileSync(dropPath, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
     for (let i = 1; i < dl.length; i++) {
       const parts = dl[i].split(";").map((s) => s.trim());
@@ -42,21 +42,21 @@ async function main() {
     rate: p.perViewerHour === null ? null : round2(p.perViewerHour),
     perHour: p.perHour === null ? null : round2(p.perHour),
     games: p.games.map((g) => ({
-      title: g.title.replace(/[\u200b\u200c\u200d\ufeff]/g, "").trim(),
+      title: g.title.replace(/[\u200b\u200c\u200d\u200e\u200f\u2060\u00a0\ufeff]/g, "").trim(),
       auction: round2(g.auction),
       poloski: round2(g.poloski),
     })),
     dropped: (function () {
       const set = dropsMap.get(String(p.name).trim().toLowerCase());
       if (!set) return 0;
-      const normg = (x) => String(x).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase();
+      const normg = (x) => String(x).replace(/\u200b|\u200c|\u200d|\u200e|\u200f|\u2060|\u00a0|\ufeff/g, "").trim().toLowerCase();
       return round2(p.games.filter((g) => set.has(normg(g.title))).reduce((s, g) => s + g.auction, 0));
     })(),
     droppedGames: (function () {
       const set = dropsMap.get(String(p.name).trim().toLowerCase());
       if (!set) return [];
-      const normg = (x) => String(x).replace(/\u200b|\u200c|\u200d|\ufeff/g, "").trim().toLowerCase();
-      return p.games.filter((g) => set.has(normg(g.title))).map((g) => g.title.replace(/[\u200b\u200c\u200d\ufeff]/g, "").trim());
+      const normg = (x) => String(x).replace(/\u200b|\u200c|\u200d|\u200e|\u200f|\u2060|\u00a0|\ufeff/g, "").trim().toLowerCase();
+      return p.games.filter((g) => set.has(normg(g.title))).map((g) => g.title.replace(/[\u200b\u200c\u200d\u200e\u200f\u2060\u00a0\ufeff]/g, "").trim());
     })(),
     rankTotal: p.rankTotal,
     rankAuction: p.rankAuction,
@@ -205,7 +205,7 @@ async function main() {
     const fileBy = new Map(PEOPLE.map((x) => [String(x.name), x.file]));
     return rows2.map((r) => ({
       who: String(r[0]).trim(),
-      game: String(r[1]).replace(/[\u200b\u200c\u200d\ufeff]/g, "").trim(),
+      game: String(r[1]).replace(/[\u200b\u200c\u200d\u200e\u200f\u2060\u00a0\ufeff]/g, "").trim(),
       sum: auctionSum(r),
       date: normD(r[3]),
       time: normT(r[4]),
