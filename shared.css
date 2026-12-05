@@ -161,6 +161,10 @@ table.rank th.sortable { cursor:pointer; user-select:none; }
 table.rank th.sortable:hover { color:var(--soft); }
 table.rank th .arr { font-style:normal; color:var(--accent); }
 table.rank th.sorted { color:#f3f8f4; }
+table.rank td.cur { color:#fff; font-weight:650; }
+table.rank td.cur .sub { color:#dfe9e2; }
+table.rank td.cur .pct { color:#fff; }
+table.rank td.cur b { color:#fff; }
 
 /* cards */
 .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:22px; }

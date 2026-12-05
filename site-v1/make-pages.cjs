@@ -39,7 +39,7 @@ function shell({ title, head, body, extra }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<link rel="stylesheet" href="${head}shared.css">
+<link rel="stylesheet" href="${head}shared.css?v=34">
 <link rel="icon" type="image/svg+xml" href="${head}favicon.svg">
 </head>
 <body class="detail">

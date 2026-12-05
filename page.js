@@ -174,22 +174,33 @@
     });
     var maxTotal = 0;
     for (var m = 0; m < PEOPLE.length; m++) if (PEOPLE[m].total > maxTotal) maxTotal = PEOPLE[m].total;
+    var keyRank = {};
+    if (key && key !== "name") {
+      var byKey = PEOPLE.slice().sort(function (a, b) {
+        var va = valueOf(a, key);
+        var vb = valueOf(b, key);
+        if (va === vb) return (placeAll[a.name] || 0) - (placeAll[b.name] || 0);
+        return (va < vb) ? 1 : -1;
+      });
+      for (var q = 0; q < byKey.length; q++) keyRank[byKey[q].name] = q + 1;
+    }
     var html = "";
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
-      var placeNo = placeAll[p.name] || (i + 1);
+      var placeNo = keyRank[p.name] || (i + 1);
+      var cur = function (k) { return key === k ? " cur" : ""; };
       html += '<tr class="' + (placeNo <= 3 ? "m" + placeNo : "") + '">' +
         '<td class="num">' + placeNo + '</td>' +
-'<td class="who"><a href="streamer/' + p.file + '.html">' + p.name + '</a>' +
+'<td class="who' + cur("name") + '"><a href="streamer/' + p.file + '.html">' + p.name + '</a>' +
                   '<span class="sub">' + fmt(p.total) + ' ₽ · ' + fmt(p.total / (p.viewers || 1)) + ' ₽ на зрителя</span></td>' +
-        '<td class="barcell"><span class="bar teal" style="width:180px"><i style="width:' + Math.max((p.total / maxTotal) * 100, 1) + '%"></i></span>' +
+        '<td class="barcell' + cur("share") + '"><span class="bar teal" style="width:180px"><i style="width:' + Math.max((p.total / maxTotal) * 100, 1) + '%"></i></span>' +
           '<span class="pct">' + fdec(sumAll ? (p.total / sumAll) * 100 : 0) + '%</span></td>' +
-        '<td class="r">' + fmt(p.auction) + '</td>' +
-        '<td class="r">' + fmt((p.games || []).length ? p.auction / p.games.length : 0) + '</td>' +
-        '<td class="r">' + fmt(p.poloski) + '</td>' +
-        '<td class="r">' + fmt(p.viewers) + '</td>' +
-        '<td class="r">' + fdec(p.hours) + '</td>' +
-        '<td class="r"><b style="color:var(--ink)">' + fmt(p.total) + ' ₽</b></td>' +
+        '<td class="r' + cur("auction") + '">' + fmt(p.auction) + '</td>' +
+        '<td class="r' + cur("avgAuc") + '">' + fmt((p.games || []).length ? p.auction / p.games.length : 0) + '</td>' +
+        '<td class="r' + cur("poloski") + '">' + fmt(p.poloski) + '</td>' +
+        '<td class="r' + cur("viewers") + '">' + fmt(p.viewers) + '</td>' +
+        '<td class="r' + cur("hours") + '">' + fdec(p.hours) + '</td>' +
+        '<td class="r' + cur("total") + '"><b style="color:var(--ink)">' + fmt(p.total) + ' ₽</b></td>' +
       '</tr>';
     }
     rankBody.innerHTML = html;
