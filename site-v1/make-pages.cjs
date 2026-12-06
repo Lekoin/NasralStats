@@ -138,7 +138,7 @@ function personPage(p) {
     <div class="kpi"><div class="label">Аукцион</div><div class="value">${fmt(p.auction)} ₽</div><div class="sub">${fmt(aucShare * 100)}% его суммы</div></div>
     <div class="kpi red"><div class="label">Полоски</div><div class="value">${fmt(p.poloski)} ₽</div><div class="sub">${fmt(polShare * 100)}% его суммы</div></div>
     <div class="kpi"><div class="label">₽ за час</div><div class="value">${p.perHour === null ? "—" : fmt(p.perHour) + " ₽"}</div><div class="sub">${fdec(p.hours, 1)} часа в эфире</div></div>
-    ${p.dropped > 0 ? `<div class="kpi drop"><div class="label">Дропнуто игр на</div><div class="value">${fmt(p.dropped)} ₽</div><div class="sub">${(p.droppedGames || []).length} ${(p.droppedGames || []).length === 1 ? "игра дропнута" : "игр дропнуто"}</div></div>` : ""}
+    ${p.dropped > 0 ? `<div class="kpi drop"><div class="label">Дропнуто игр на</div><div class="value">${fmt(p.dropped)} ₽</div><div class="sub">${(p.droppedGames || []).length} ${plural((p.droppedGames || []).length, "игра дропнута", "игры дропнуто", "игр дропнуто")}</div></div>` : ""}
   </div>
 
   <div class="cols">
