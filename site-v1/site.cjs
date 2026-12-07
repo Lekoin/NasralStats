@@ -153,6 +153,7 @@ async function main() {
     for (const r of rows2) {
       const sum = auctionSum(r);
       const d = normD(r[3]);
+      if (!/^\d{1,2}:\d{2}$/.test(String(r[4]).trim())) continue;
       const h = Number(String(r[4]).trim().split(":")[0]);
       if (d === "30.11" && h === 19) continue;
       byHour[h] = (byHour[h] || 0) + sum;
@@ -201,7 +202,7 @@ async function main() {
     if (f.length || row.length) { row.push(f); rr.push(row); }
     const rows2 = rr.filter((r) => r.length > 1 && r[0].trim()).slice(1);
     const normD = (s) => { const a = String(s).trim().split("."); return String(Number(a[0])).padStart(2, "0") + "." + String(Number(a[1])).padStart(2, "0"); };
-    const normT = (s) => { const a = String(s).trim().split(":"); return String(Number(a[0])).padStart(2, "0") + ":" + String(Number(a[1] || 0)).padStart(2, "0"); };
+    const normT = (s) => { const v = String(s).trim(); if (!/^\d{1,2}:\d{2}$/.test(v)) return "—"; const a = v.split(":"); return String(Number(a[0])).padStart(2, "0") + ":" + String(Number(a[1] || 0)).padStart(2, "0"); };
     const fileBy = new Map(PEOPLE.map((x) => [String(x.name), x.file]));
     return rows2.map((r) => ({
       who: String(r[0]).trim(),

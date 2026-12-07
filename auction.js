@@ -7,7 +7,7 @@
 
   // дата/время -> числа
   function dnum(d) { var a = String(d).split("."); return Number(a[1]) * 100 + Number(a[0]); }
-  function tnum(t) { var a = String(t).split(":"); return Number(a[0]) * 60 + Number(a[1] || 0); }
+  function tnum(t) { var a = String(t).split(":"); var h = Number(a[0]), m = Number(a[1] || 0); if (a.length < 2 || isNaN(h) || isNaN(m)) return 1440; return h * 60 + m; }
 
   // место по сумме (для медалей) — фиксированное
   var sumRank = {};
