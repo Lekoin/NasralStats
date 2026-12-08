@@ -2,13 +2,13 @@
   "PEOPLE": [
     {
       "name": "Maddyson",
-      "total": 2544422.78,
+      "total": 2578422.78,
       "auction": 2001422.78,
-      "poloski": 543000,
-      "viewers": 17147,
-      "hours": 88.5,
-      "rate": 1.68,
-      "perHour": 28750.54,
+      "poloski": 577000,
+      "viewers": 16484,
+      "hours": 100.9,
+      "rate": 1.55,
+      "perHour": 25554.24,
       "games": [
         {
           "title": "Dawg Game",
@@ -58,26 +58,26 @@
         {
           "title": "Tyranny",
           "auction": 113461,
-          "poloski": 6000
+          "poloski": 40000
         }
       ],
       "dropped": 0,
       "droppedGames": [],
       "rankTotal": 1,
       "rankAuction": 1,
-      "rankPoloski": 2,
+      "rankPoloski": 3,
       "file": "03-Maddyson",
       "rankViewers": 1
     },
     {
       "name": "Dawgonosik",
-      "total": 1904581.06,
+      "total": 2482081.06,
       "auction": 1354081.08,
-      "poloski": 550500,
-      "viewers": 5939,
-      "hours": 78.9,
-      "rate": 4.06,
-      "perHour": 24139.18,
+      "poloski": 1128000,
+      "viewers": 5870,
+      "hours": 91.4,
+      "rate": 4.63,
+      "perHour": 27156.25,
       "games": [
         {
           "title": "The Mercury Man",
@@ -122,7 +122,7 @@
         {
           "title": "Dishonored 2",
           "auction": 75487.09,
-          "poloski": 3000
+          "poloski": 580500
         }
       ],
       "dropped": 120997,
@@ -136,14 +136,113 @@
       "rankViewers": 2
     },
     {
+      "name": "VJLinktopgamer",
+      "total": 1690889.75,
+      "auction": 1104389.76,
+      "poloski": 586500,
+      "viewers": 2022,
+      "hours": 127,
+      "rate": 6.58,
+      "perHour": 13314.09,
+      "games": [
+        {
+          "title": "Assassin's Creed: Unity",
+          "auction": 26975.21,
+          "poloski": 26000
+        },
+        {
+          "title": "Марли и я",
+          "auction": 14502.01,
+          "poloski": 1500
+        },
+        {
+          "title": "art of rally",
+          "auction": 32000,
+          "poloski": 21000
+        },
+        {
+          "title": "Silent Hill: Townfall",
+          "auction": 52083.33,
+          "poloski": 9000
+        },
+        {
+          "title": "Super Meat Boy",
+          "auction": 77338.24,
+          "poloski": 21000
+        },
+        {
+          "title": "DeathSpank",
+          "auction": 38961.04,
+          "poloski": 37500
+        },
+        {
+          "title": "Cyberpunk 2077",
+          "auction": 81941.31,
+          "poloski": 12500
+        },
+        {
+          "title": "Romancing SaGa 3",
+          "auction": 122893.27,
+          "poloski": 51000
+        },
+        {
+          "title": "Quake III Arena",
+          "auction": 110948.91,
+          "poloski": 9000
+        },
+        {
+          "title": "Silver",
+          "auction": 116861.44,
+          "poloski": 148500
+        },
+        {
+          "title": "Tekken 8",
+          "auction": 94612,
+          "poloski": 21000
+        },
+        {
+          "title": "Toy Story 2",
+          "auction": 89669,
+          "poloski": 21000
+        },
+        {
+          "title": "The Elder Scrolls V: Skyrim",
+          "auction": 37806.45,
+          "poloski": 21000
+        },
+        {
+          "title": "Ninja Gaiden 2 Black",
+          "auction": 100460.55,
+          "poloski": 174000
+        },
+        {
+          "title": "Getting Over It with Bennett Foddy",
+          "auction": 107337,
+          "poloski": 12500
+        }
+      ],
+      "dropped": 360038.24,
+      "droppedGames": [
+        "Silent Hill: Townfall",
+        "Quake III Arena",
+        "Toy Story 2",
+        "Getting Over It with Bennett Foddy"
+      ],
+      "rankTotal": 3,
+      "rankAuction": 4,
+      "rankPoloski": 2,
+      "file": "12-VJLinktopgamer",
+      "rankViewers": 9
+    },
+    {
       "name": "melharucos",
       "total": 1513264.65,
       "auction": 1110764.64,
       "poloski": 402500,
-      "viewers": 5026,
-      "hours": 118.1,
-      "rate": 2.55,
-      "perHour": 12813.42,
+      "viewers": 4956,
+      "hours": 122.3,
+      "rate": 2.5,
+      "perHour": 12373.38,
       "games": [
         {
           "title": "Carmageddon TDR 2000",
@@ -233,114 +332,21 @@
       ],
       "dropped": 0,
       "droppedGames": [],
-      "rankTotal": 3,
+      "rankTotal": 4,
       "rankAuction": 3,
       "rankPoloski": 5,
       "file": "04-melharucos",
       "rankViewers": 3
     },
     {
-      "name": "VJLinktopgamer",
-      "total": 1481052.75,
-      "auction": 997052.76,
-      "poloski": 484000,
-      "viewers": 2043,
-      "hours": 120.3,
-      "rate": 6.03,
-      "perHour": 12311.33,
-      "games": [
-        {
-          "title": "Assassin's Creed: Unity",
-          "auction": 26975.21,
-          "poloski": 26000
-        },
-        {
-          "title": "Марли и я",
-          "auction": 14502.01,
-          "poloski": 1500
-        },
-        {
-          "title": "art of rally",
-          "auction": 32000,
-          "poloski": 21000
-        },
-        {
-          "title": "Silent Hill: Townfall",
-          "auction": 52083.33,
-          "poloski": 9000
-        },
-        {
-          "title": "Super Meat Boy",
-          "auction": 77338.24,
-          "poloski": 21000
-        },
-        {
-          "title": "DeathSpank",
-          "auction": 38961.04,
-          "poloski": 37500
-        },
-        {
-          "title": "Cyberpunk 2077",
-          "auction": 81941.31,
-          "poloski": 12500
-        },
-        {
-          "title": "Romancing SaGa 3",
-          "auction": 122893.27,
-          "poloski": 51000
-        },
-        {
-          "title": "Quake III Arena",
-          "auction": 110948.91,
-          "poloski": 9000
-        },
-        {
-          "title": "Silver",
-          "auction": 116861.44,
-          "poloski": 148500
-        },
-        {
-          "title": "Tekken 8",
-          "auction": 94612,
-          "poloski": 21000
-        },
-        {
-          "title": "Toy Story 2",
-          "auction": 89669,
-          "poloski": 21000
-        },
-        {
-          "title": "The Elder Scrolls V: Skyrim",
-          "auction": 37806.45,
-          "poloski": 21000
-        },
-        {
-          "title": "Ninja Gaiden 2 Black",
-          "auction": 100460.55,
-          "poloski": 84000
-        }
-      ],
-      "dropped": 252701.24,
-      "droppedGames": [
-        "Silent Hill: Townfall",
-        "Quake III Arena",
-        "Toy Story 2"
-      ],
-      "rankTotal": 4,
-      "rankAuction": 4,
-      "rankPoloski": 4,
-      "file": "12-VJLinktopgamer",
-      "rankViewers": 9
-    },
-    {
       "name": "GLADVALAKAS",
-      "total": 1310761.43,
+      "total": 1346261.43,
       "auction": 823261.44,
-      "poloski": 487500,
-      "viewers": 4359,
-      "hours": 105,
-      "rate": 2.86,
-      "perHour": 12483.44,
+      "poloski": 523000,
+      "viewers": 4380,
+      "hours": 112.8,
+      "rate": 2.72,
+      "perHour": 11934.94,
       "games": [
         {
           "title": "XCOM: Enemy Unknown",
@@ -365,26 +371,26 @@
         {
           "title": "XCOM: Chimera Squad",
           "auction": 306649.01,
-          "poloski": 283500
+          "poloski": 319000
         }
       ],
       "dropped": 0,
       "droppedGames": [],
       "rankTotal": 5,
       "rankAuction": 6,
-      "rankPoloski": 3,
+      "rankPoloski": 4,
       "file": "08-GLADVALAKAS",
       "rankViewers": 4
     },
     {
       "name": "KarmikKoala",
-      "total": 1165240.37,
+      "total": 1172740.37,
       "auction": 988740.38,
-      "poloski": 176500,
-      "viewers": 3262,
-      "hours": 115.7,
-      "rate": 3.09,
-      "perHour": 10071.22,
+      "poloski": 184000,
+      "viewers": 3234,
+      "hours": 120,
+      "rate": 3.02,
+      "perHour": 9772.84,
       "games": [
         {
           "title": "Prince of Persia: The Two Thrones",
@@ -439,7 +445,7 @@
         {
           "title": "XCOM: Enemy Unknown",
           "auction": 140724.28,
-          "poloski": 5500
+          "poloski": 13000
         }
       ],
       "dropped": 0,
@@ -506,10 +512,10 @@
       "total": 829107.09,
       "auction": 610607.09,
       "poloski": 218500,
-      "viewers": 1631,
-      "hours": 90,
-      "rate": 5.65,
-      "perHour": 9212.3,
+      "viewers": 1158,
+      "hours": 96.6,
+      "rate": 7.41,
+      "perHour": 8582.89,
       "games": [
         {
           "title": "How to Fish",
@@ -575,17 +581,17 @@
       "rankAuction": 7,
       "rankPoloski": 8,
       "file": "10-Charmy_Games",
-      "rankViewers": 13
+      "rankViewers": 14
     },
     {
       "name": "OZON689GAMES3",
-      "total": 652277.33,
+      "total": 676777.33,
       "auction": 346777.33,
-      "poloski": 305500,
-      "viewers": 1374,
-      "hours": 108.7,
-      "rate": 4.37,
-      "perHour": 6000.71,
+      "poloski": 330000,
+      "viewers": 1367,
+      "hours": 112.2,
+      "rate": 4.41,
+      "perHour": 6031.88,
       "games": [
         {
           "title": "Postal 2",
@@ -615,7 +621,7 @@
         {
           "title": "Batman: Arkham Knight",
           "auction": 20900,
-          "poloski": 133000
+          "poloski": 157500
         }
       ],
       "dropped": 43290.04,
@@ -626,17 +632,17 @@
       "rankAuction": 14,
       "rankPoloski": 6,
       "file": "13-OZON689GAMES3",
-      "rankViewers": 14
+      "rankViewers": 13
     },
     {
       "name": "Praden",
-      "total": 643342.76,
-      "auction": 514342.77,
-      "poloski": 129000,
-      "viewers": 1885,
-      "hours": 106.2,
-      "rate": 3.21,
-      "perHour": 6057.84,
+      "total": 669634.76,
+      "auction": 539134.77,
+      "poloski": 130500,
+      "viewers": 1873,
+      "hours": 109.7,
+      "rate": 3.26,
+      "perHour": 6104.24,
       "games": [
         {
           "title": "LEGO Batman: Legacy of the Dark Knight",
@@ -691,6 +697,11 @@
         {
           "title": "Outer Wilds",
           "auction": 32237,
+          "poloski": 1500
+        },
+        {
+          "title": "Naruto Shippuden: Ultimate Ninja Storm 2",
+          "auction": 24792,
           "poloski": 0
         }
       ],
@@ -704,13 +715,13 @@
     },
     {
       "name": "Arrowwoods",
-      "total": 611065.75,
+      "total": 614565.75,
       "auction": 492065.75,
-      "poloski": 119000,
-      "viewers": 2828,
-      "hours": 100.7,
-      "rate": 2.15,
-      "perHour": 6068.18,
+      "poloski": 122500,
+      "viewers": 2834,
+      "hours": 105,
+      "rate": 2.07,
+      "perHour": 5853.01,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -750,7 +761,7 @@
         {
           "title": "The Elder Scrolls IV: Oblivion Remastered",
           "auction": 53118.28,
-          "poloski": 0
+          "poloski": 3500
         }
       ],
       "dropped": 0,
@@ -763,13 +774,13 @@
     },
     {
       "name": "Dunduk",
-      "total": 562682.72,
-      "auction": 381182.72,
-      "poloski": 181500,
-      "viewers": 4293,
-      "hours": 86.8,
-      "rate": 1.51,
-      "perHour": 6482.52,
+      "total": 608423.82,
+      "auction": 421423.83,
+      "poloski": 187000,
+      "viewers": 4265,
+      "hours": 92.3,
+      "rate": 1.55,
+      "perHour": 6591.81,
       "games": [
         {
           "title": "Level Devil",
@@ -809,26 +820,31 @@
         {
           "title": "Romancing SaGa 3",
           "auction": 29206.64,
-          "poloski": 22500
+          "poloski": 28000
+        },
+        {
+          "title": "Resident Evil 3",
+          "auction": 40241.11,
+          "poloski": 0
         }
       ],
       "dropped": 0,
       "droppedGames": [],
       "rankTotal": 12,
-      "rankAuction": 12,
+      "rankAuction": 11,
       "rankPoloski": 10,
       "file": "16-Dunduk",
       "rankViewers": 5
     },
     {
       "name": "AlinaRinRin",
-      "total": 541616.46,
+      "total": 568616.46,
       "auction": 356616.47,
-      "poloski": 185000,
-      "viewers": 2466,
-      "hours": 79.2,
-      "rate": 2.77,
-      "perHour": 6838.59,
+      "poloski": 212000,
+      "viewers": 2525,
+      "hours": 83.6,
+      "rate": 2.69,
+      "perHour": 6801.63,
       "games": [
         {
           "title": "Getting Over It with Bennett Foddy",
@@ -863,7 +879,7 @@
         {
           "title": "Warcraft III: Reign of Chaos",
           "auction": 97753,
-          "poloski": 22000
+          "poloski": 49000
         }
       ],
       "dropped": 31720,
@@ -878,13 +894,13 @@
     },
     {
       "name": "Lasqa",
-      "total": 502215.82,
+      "total": 504215.82,
       "auction": 384215.82,
-      "poloski": 118000,
-      "viewers": 1853,
-      "hours": 105.4,
-      "rate": 2.57,
-      "perHour": 4764.86,
+      "poloski": 120000,
+      "viewers": 1861,
+      "hours": 118,
+      "rate": 2.3,
+      "perHour": 4273.02,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -944,7 +960,7 @@
         {
           "title": "Black Book",
           "auction": 58375,
-          "poloski": 1500
+          "poloski": 3500
         }
       ],
       "dropped": 53849,
@@ -952,7 +968,7 @@
         "Ninja Gaiden 2 Black"
       ],
       "rankTotal": 14,
-      "rankAuction": 11,
+      "rankAuction": 12,
       "rankPoloski": 14,
       "file": "15-Lasqa",
       "rankViewers": 12
@@ -962,10 +978,10 @@
       "total": 387510.82,
       "auction": 322010.83,
       "poloski": 65500,
-      "viewers": 932,
-      "hours": 92.9,
-      "rate": 4.48,
-      "perHour": 4171.27,
+      "viewers": 931,
+      "hours": 94.6,
+      "rate": 4.4,
+      "perHour": 4096.31,
       "games": [
         {
           "title": "Inscryption",
@@ -1020,15 +1036,15 @@
     }
   ],
   "totals": {
-    "totalAll": 15499267.86,
-    "auctionAll": 11253267.93,
-    "poloskiAll": 4246000,
-    "mean": 1033284.52,
+    "totalAll": 16492637.96,
+    "auctionAll": 11425638.04,
+    "poloskiAll": 5067000,
+    "mean": 1099509.2,
     "median": 829107.09
   },
   "snap": {
-    "date": "07.12.2026",
-    "label": "7 декабря",
-    "day": 8
+    "date": "08.12.2026",
+    "label": "8 декабря",
+    "day": 9
   }
 }
