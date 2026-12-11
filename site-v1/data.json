@@ -182,13 +182,13 @@
     },
     {
       "name": "GLADVALAKAS",
-      "total": 2453613.85,
+      "total": 2480613.85,
       "auction": 1754613.86,
-      "poloski": 699000,
+      "poloski": 726000,
       "viewers": 4928,
       "hours": 144.6,
-      "rate": 3.44,
-      "perHour": 16968.28,
+      "rate": 3.48,
+      "perHour": 17155.01,
       "games": [
         {
           "title": "XCOM: Enemy Unknown",
@@ -238,7 +238,7 @@
         {
           "title": "Napoleon: Total War",
           "auction": 42859.01,
-          "poloski": 54000
+          "poloski": 81000
         }
       ],
       "dropped": 0,
@@ -251,13 +251,13 @@
     },
     {
       "name": "melharucos",
-      "total": 1953880.98,
+      "total": 1957880.98,
       "auction": 1486380.98,
-      "poloski": 467500,
+      "poloski": 471500,
       "viewers": 4714,
       "hours": 165.7,
-      "rate": 2.5,
-      "perHour": 11791.68,
+      "rate": 2.51,
+      "perHour": 11815.82,
       "games": [
         {
           "title": "Carmageddon TDR 2000",
@@ -362,7 +362,7 @@
         {
           "title": "Divinity II: Developer's Cut",
           "auction": 48719.3,
-          "poloski": 6500
+          "poloski": 10500
         }
       ],
       "dropped": 0,
@@ -579,13 +579,13 @@
     },
     {
       "name": "nenormova",
-      "total": 1278209.85,
+      "total": 1291209.85,
       "auction": 873709.84,
-      "poloski": 404500,
+      "poloski": 417500,
       "viewers": 2100,
       "hours": 150.2,
-      "rate": 4.05,
-      "perHour": 8510.05,
+      "rate": 4.09,
+      "perHour": 8596.6,
       "games": [
         {
           "title": "Cyberpunk 2077",
@@ -630,7 +630,7 @@
         {
           "title": "Halo: Combat Evolved",
           "auction": 86950,
-          "poloski": 0
+          "poloski": 13000
         }
       ],
       "dropped": 145027.62,
@@ -645,13 +645,13 @@
     },
     {
       "name": "OZON689GAMES3",
-      "total": 1042195.64,
+      "total": 1049695.64,
       "auction": 671695.64,
-      "poloski": 370500,
+      "poloski": 378000,
       "viewers": 1424,
       "hours": 129.1,
-      "rate": 5.67,
-      "perHour": 8072.78,
+      "rate": 5.71,
+      "perHour": 8130.87,
       "games": [
         {
           "title": "Postal 2",
@@ -706,7 +706,7 @@
         {
           "title": "Outlast",
           "auction": 122448.98,
-          "poloski": 5500
+          "poloski": 13000
         }
       ],
       "dropped": 147151.04,
@@ -818,13 +818,13 @@
     },
     {
       "name": "AlinaRinRin",
-      "total": 916027.46,
+      "total": 927027.46,
       "auction": 601027.47,
-      "poloski": 315000,
+      "poloski": 326000,
       "viewers": 2665,
       "hours": 118,
-      "rate": 2.91,
-      "perHour": 7762.94,
+      "rate": 2.95,
+      "perHour": 7856.16,
       "games": [
         {
           "title": "Getting Over It with Bennett Foddy",
@@ -874,7 +874,7 @@
         {
           "title": "Resident Evil 4",
           "auction": 93177,
-          "poloski": 4000
+          "poloski": 15000
         }
       ],
       "dropped": 31720,
@@ -988,13 +988,13 @@
     },
     {
       "name": "Arrowwoods",
-      "total": 801969.75,
+      "total": 809469.75,
       "auction": 643969.75,
-      "poloski": 158000,
+      "poloski": 165500,
       "viewers": 2726,
       "hours": 138,
-      "rate": 2.13,
-      "perHour": 5811.38,
+      "rate": 2.15,
+      "perHour": 5865.72,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -1044,7 +1044,7 @@
         {
           "title": "Vampire: The Masquerade - Bloodlines",
           "auction": 59175,
-          "poloski": 9000
+          "poloski": 16500
         }
       ],
       "dropped": 0,
@@ -1298,15 +1298,15 @@
     }
   ],
   "totals": {
-    "totalAll": 22858877.49,
+    "totalAll": 22928877.49,
     "auctionAll": 16278713.05,
-    "poloskiAll": 6585000,
-    "mean": 1523925.17,
-    "median": 1042195.64
+    "poloskiAll": 6655000,
+    "mean": 1528591.83,
+    "median": 1049695.64
   },
   "snap": {
-    "date": "10.12.2026",
-    "label": "10 декабря",
-    "day": 11
+    "date": "11.12.2026",
+    "label": "11 декабря",
+    "day": 12
   }
 }
