@@ -197,13 +197,13 @@
     },
     {
       "name": "GLADVALAKAS",
-      "total": 2770227.85,
+      "total": 2791227.85,
       "auction": 1965227.86,
-      "poloski": 805000,
+      "poloski": 826000,
       "viewers": 4843,
       "hours": 169.4,
-      "rate": 3.38,
-      "perHour": 16353.18,
+      "rate": 3.4,
+      "perHour": 16477.14,
       "games": [
         {
           "title": "XCOM: Enemy Unknown",
@@ -263,7 +263,7 @@
         {
           "title": "Hotline Miami",
           "auction": 57759,
-          "poloski": 25000
+          "poloski": 46000
         }
       ],
       "dropped": 0,
@@ -420,13 +420,13 @@
     },
     {
       "name": "KarmikKoala",
-      "total": 1868936.97,
-      "auction": 1524436.97,
-      "poloski": 344500,
+      "total": 1984378.97,
+      "auction": 1634878.97,
+      "poloski": 349500,
       "viewers": 3490,
       "hours": 175.3,
-      "rate": 3.05,
-      "perHour": 10661.36,
+      "rate": 3.24,
+      "perHour": 11319.9,
       "games": [
         {
           "title": "Prince of Persia: The Two Thrones",
@@ -516,7 +516,12 @@
         {
           "title": "The Last Stand: Aftermath",
           "auction": 93518.52,
-          "poloski": 17500
+          "poloski": 22500
+        },
+        {
+          "title": "Warcraft II: Tides of Darkness",
+          "auction": 110442,
+          "poloski": 0
         }
       ],
       "dropped": 0,
@@ -791,13 +796,13 @@
     },
     {
       "name": "OZON689GAMES3",
-      "total": 1233565.52,
+      "total": 1251065.52,
       "auction": 815565.52,
-      "poloski": 418000,
+      "poloski": 435500,
       "viewers": 1389,
       "hours": 120,
-      "rate": 7.4,
-      "perHour": 10279.71,
+      "rate": 7.51,
+      "perHour": 10425.55,
       "games": [
         {
           "title": "Postal 2",
@@ -867,7 +872,7 @@
         {
           "title": "Undertale",
           "auction": 28846.15,
-          "poloski": 5500
+          "poloski": 23000
         }
       ],
       "dropped": 179937.93,
@@ -993,9 +998,9 @@
       "total": 1062559.78,
       "auction": 816059.78,
       "poloski": 246500,
-      "viewers": 1078,
+      "viewers": 878,
       "hours": 144.2,
-      "rate": 6.84,
+      "rate": 8.39,
       "perHour": 7368.65,
       "games": [
         {
@@ -1087,7 +1092,7 @@
       "rankAuction": 10,
       "rankPoloski": 11,
       "file": "10-Charmy_Games",
-      "rankViewers": 14
+      "rankViewers": 15
     },
     {
       "name": "Praden",
@@ -1397,13 +1402,13 @@
     },
     {
       "name": "ViktorZu",
-      "total": 633109.18,
-      "auction": 528109.2,
-      "poloski": 105000,
+      "total": 691253.99,
+      "auction": 582754.01,
+      "poloski": 108500,
       "viewers": 913,
       "hours": 154.2,
-      "rate": 4.5,
-      "perHour": 4105.77,
+      "rate": 4.91,
+      "perHour": 4482.84,
       "games": [
         {
           "title": "Inscryption",
@@ -1463,7 +1468,12 @@
         {
           "title": "Batman: Arkham Origins",
           "auction": 40184.47,
-          "poloski": 9000
+          "poloski": 12500
+        },
+        {
+          "title": "L.A. Noire",
+          "auction": 54644.81,
+          "poloski": 0
         }
       ],
       "dropped": 51229.51,
@@ -1474,19 +1484,19 @@
       "rankAuction": 15,
       "rankPoloski": 15,
       "file": "11-ViktorZu",
-      "rankViewers": 15
+      "rankViewers": 14
     }
   ],
   "totals": {
-    "totalAll": 26205085.46,
-    "auctionAll": 18834085.54,
-    "poloskiAll": 7371000,
-    "mean": 1747005.7,
+    "totalAll": 26417172.27,
+    "auctionAll": 18999172.35,
+    "poloskiAll": 7418000,
+    "mean": 1761144.82,
     "median": 1274116.31
   },
   "snap": {
-    "date": "12.12.2026",
-    "label": "12 декабря",
-    "day": 13
+    "date": "13.12.2026",
+    "label": "13 декабря",
+    "day": 14
   }
 }
