@@ -2,13 +2,13 @@
   "PEOPLE": [
     {
       "name": "Dawgonosik",
-      "total": 4356437.63,
-      "auction": 2636437.65,
-      "poloski": 1720000,
+      "total": 4479040.14,
+      "auction": 2741040.16,
+      "poloski": 1738000,
       "viewers": 5535,
       "hours": 162.5,
-      "rate": 4.84,
-      "perHour": 26808.85,
+      "rate": 4.98,
+      "perHour": 27563.32,
       "games": [
         {
           "title": "The Mercury Man",
@@ -104,6 +104,11 @@
           "title": "The Elder Scrolls IV: Oblivion",
           "auction": 133524.24,
           "poloski": 7000
+        },
+        {
+          "title": "Buckshot Roulette",
+          "auction": 104602.51,
+          "poloski": 18000
         }
       ],
       "dropped": 120997,
@@ -500,13 +505,13 @@
     },
     {
       "name": "KarmikKoala",
-      "total": 2037471.97,
+      "total": 2042971.97,
       "auction": 1674971.97,
-      "poloski": 362500,
+      "poloski": 368000,
       "viewers": 3478,
       "hours": 198,
-      "rate": 2.96,
-      "perHour": 10290.26,
+      "rate": 2.97,
+      "perHour": 10318.04,
       "games": [
         {
           "title": "Prince of Persia: The Two Thrones",
@@ -606,7 +611,7 @@
         {
           "title": "Getting Over It with Bennett Foddy",
           "auction": 40093,
-          "poloski": 0
+          "poloski": 5500
         }
       ],
       "dropped": 0,
@@ -821,13 +826,13 @@
     },
     {
       "name": "AlinaRinRin",
-      "total": 1492777.21,
-      "auction": 1079777.21,
+      "total": 1522669.21,
+      "auction": 1109669.21,
       "poloski": 413000,
       "viewers": 2524,
       "hours": 166.9,
-      "rate": 3.54,
-      "perHour": 8944.14,
+      "rate": 3.61,
+      "perHour": 9123.24,
       "games": [
         {
           "title": "Getting Over It with Bennett Foddy",
@@ -912,6 +917,11 @@
         {
           "title": "The Exit 8",
           "auction": 10055,
+          "poloski": 0
+        },
+        {
+          "title": "The Elder Scrolls IV: Oblivion Remastered",
+          "auction": 29892,
           "poloski": 0
         }
       ],
@@ -1415,13 +1425,13 @@
     },
     {
       "name": "Praden",
-      "total": 1091381.76,
-      "auction": 855881.77,
-      "poloski": 235500,
+      "total": 1097881.76,
+      "auction": 860881.77,
+      "poloski": 237000,
       "viewers": 1783,
       "hours": 195.9,
-      "rate": 3.12,
-      "perHour": 5571.12,
+      "rate": 3.14,
+      "perHour": 5604.3,
       "games": [
         {
           "title": "LEGO Batman: Legacy of the Dark Knight",
@@ -1531,6 +1541,11 @@
         {
           "title": "The Elder Scrolls IV: Oblivion",
           "auction": 11680,
+          "poloski": 1500
+        },
+        {
+          "title": "Cuphead",
+          "auction": 5000,
           "poloski": 0
         }
       ],
@@ -1546,13 +1561,13 @@
     },
     {
       "name": "Arrowwoods",
-      "total": 950929.23,
-      "auction": 741429.23,
+      "total": 956506.23,
+      "auction": 747006.23,
       "poloski": 209500,
       "viewers": 2676,
       "hours": 182.2,
-      "rate": 1.95,
-      "perHour": 5219.15,
+      "rate": 1.96,
+      "perHour": 5249.76,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -1633,6 +1648,11 @@
           "title": "No, I'm not a Human",
           "auction": 6500,
           "poloski": 1500
+        },
+        {
+          "title": "Pilot Brothers",
+          "auction": 5577,
+          "poloski": 0
         }
       ],
       "dropped": 0,
@@ -1645,13 +1665,13 @@
     },
     {
       "name": "ViktorZu",
-      "total": 707753.99,
-      "auction": 582754.01,
+      "total": 770576.68,
+      "auction": 645576.71,
       "poloski": 125000,
       "viewers": 900,
       "hours": 183.6,
-      "rate": 4.28,
-      "perHour": 3854.87,
+      "rate": 4.66,
+      "perHour": 4197.04,
       "games": [
         {
           "title": "Inscryption",
@@ -1717,6 +1737,11 @@
           "title": "L.A. Noire",
           "auction": 54644.81,
           "poloski": 16500
+        },
+        {
+          "title": "100 New Year Cats",
+          "auction": 62822.7,
+          "poloski": 0
         }
       ],
       "dropped": 51229.51,
@@ -1731,11 +1756,11 @@
     }
   ],
   "totals": {
-    "totalAll": 29152436.77,
-    "auctionAll": 21267936.84,
-    "poloskiAll": 7884500,
-    "mean": 1943495.78,
-    "median": 1492777.21
+    "totalAll": 29385330.97,
+    "auctionAll": 21475831.05,
+    "poloskiAll": 7909500,
+    "mean": 1959022.06,
+    "median": 1522669.21
   },
   "snap": {
     "date": "13.12.2026",
