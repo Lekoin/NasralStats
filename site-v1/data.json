@@ -113,13 +113,13 @@
     },
     {
       "name": "Maddyson",
-      "total": 4055609.78,
-      "auction": 3056609.78,
+      "total": 4139590.78,
+      "auction": 3140590.78,
       "poloski": 999000,
       "viewers": 14532,
       "hours": 172.7,
-      "rate": 1.62,
-      "perHour": 23483.55,
+      "rate": 1.65,
+      "perHour": 23969.84,
       "games": [
         {
           "title": "Dawg Game",
@@ -210,6 +210,11 @@
           "title": "Call of Duty: Black Ops Cold War",
           "auction": 79729,
           "poloski": 21000
+        },
+        {
+          "title": "Full Throttle",
+          "auction": 83981,
+          "poloski": 0
         }
       ],
       "dropped": 0,
@@ -321,13 +326,13 @@
     },
     {
       "name": "melharucos",
-      "total": 2445146.8,
+      "total": 2460146.8,
       "auction": 1884146.8,
-      "poloski": 561000,
+      "poloski": 576000,
       "viewers": 4538,
       "hours": 203.2,
-      "rate": 2.65,
-      "perHour": 12033.2,
+      "rate": 2.67,
+      "perHour": 12107.02,
       "games": [
         {
           "title": "Carmageddon TDR 2000",
@@ -462,7 +467,7 @@
         {
           "title": "The Elder Scrolls IV: Oblivion",
           "auction": 40288.46,
-          "poloski": 10500
+          "poloski": 25500
         }
       ],
       "dropped": 0,
@@ -881,13 +886,13 @@
     },
     {
       "name": "Dunduk",
-      "total": 1259872.94,
+      "total": 1262372.94,
       "auction": 960372.95,
-      "poloski": 299500,
+      "poloski": 302000,
       "viewers": 4134,
       "hours": 173.7,
-      "rate": 1.75,
-      "perHour": 7253.15,
+      "rate": 1.76,
+      "perHour": 7267.55,
       "games": [
         {
           "title": "Level Devil",
@@ -992,7 +997,7 @@
         {
           "title": "What Remains of Edith Finch",
           "auction": 14662.76,
-          "poloski": 0
+          "poloski": 2500
         }
       ],
       "dropped": 64948,
@@ -1093,7 +1098,7 @@
         "Fallout: New Vegas"
       ],
       "rankTotal": 10,
-      "rankAuction": 12,
+      "rankAuction": 13,
       "rankPoloski": 7,
       "file": "13-OZON689GAMES3",
       "rankViewers": 13
@@ -1337,13 +1342,13 @@
     },
     {
       "name": "Lasqa",
-      "total": 996174.82,
-      "auction": 806674.82,
+      "total": 1029113.82,
+      "auction": 839613.82,
       "poloski": 189500,
       "viewers": 1898,
       "hours": 180.1,
-      "rate": 2.91,
-      "perHour": 5531.23,
+      "rate": 3.01,
+      "perHour": 5714.12,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -1444,6 +1449,11 @@
           "title": "FIFA 18",
           "auction": 31656,
           "poloski": 6000
+        },
+        {
+          "title": "The Elder Scrolls IV: Oblivion Remastered",
+          "auction": 32939,
+          "poloski": 0
         }
       ],
       "dropped": 53849,
@@ -1451,20 +1461,20 @@
         "Ninja Gaiden 2 Black"
       ],
       "rankTotal": 13,
-      "rankAuction": 13,
+      "rankAuction": 12,
       "rankPoloski": 14,
       "file": "15-Lasqa",
       "rankViewers": 11
     },
     {
       "name": "Arrowwoods",
-      "total": 883171.75,
-      "auction": 680171.75,
+      "total": 903690.75,
+      "auction": 700690.75,
       "poloski": 203000,
       "viewers": 2705,
       "hours": 172.9,
-      "rate": 1.89,
-      "perHour": 5107.99,
+      "rate": 1.93,
+      "perHour": 5226.67,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -1525,6 +1535,11 @@
           "title": "StarCraft: Brood War",
           "auction": 18753,
           "poloski": 21000
+        },
+        {
+          "title": "100 New Year Cats",
+          "auction": 20519,
+          "poloski": 0
         }
       ],
       "dropped": 0,
@@ -1623,10 +1638,10 @@
     }
   ],
   "totals": {
-    "totalAll": 28206003.7,
-    "auctionAll": 20452503.77,
-    "poloskiAll": 7753500,
-    "mean": 1880400.25,
+    "totalAll": 28360942.7,
+    "auctionAll": 20589942.77,
+    "poloskiAll": 7771000,
+    "mean": 1890729.51,
     "median": 1455994.93
   },
   "snap": {
