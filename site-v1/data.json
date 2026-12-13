@@ -2,13 +2,13 @@
   "PEOPLE": [
     {
       "name": "Dawgonosik",
-      "total": 4588853.67,
-      "auction": 2847853.69,
-      "poloski": 1741000,
+      "total": 4624651.79,
+      "auction": 2880651.81,
+      "poloski": 1744000,
       "viewers": 5535,
       "hours": 162.5,
-      "rate": 5.1,
-      "perHour": 28239.1,
+      "rate": 5.14,
+      "perHour": 28459.4,
       "games": [
         {
           "title": "The Mercury Man",
@@ -114,6 +114,11 @@
           "title": "Buckshot Roulette",
           "auction": 104602.51,
           "poloski": 18000
+        },
+        {
+          "title": "No, I'm not a Human",
+          "auction": 32798.12,
+          "poloski": 3000
         }
       ],
       "dropped": 120997,
@@ -346,13 +351,13 @@
     },
     {
       "name": "melharucos",
-      "total": 2593423.02,
+      "total": 2599923.02,
       "auction": 2010923.02,
-      "poloski": 582500,
+      "poloski": 589000,
       "viewers": 4527,
       "hours": 213.9,
       "rate": 2.68,
-      "perHour": 12124.46,
+      "perHour": 12154.85,
       "games": [
         {
           "title": "Carmageddon TDR 2000",
@@ -497,7 +502,7 @@
         {
           "title": "Balatro",
           "auction": 59685.86,
-          "poloski": 0
+          "poloski": 6500
         }
       ],
       "dropped": 0,
@@ -510,13 +515,13 @@
     },
     {
       "name": "KarmikKoala",
-      "total": 2042971.97,
-      "auction": 1674971.97,
+      "total": 2051398.97,
+      "auction": 1683398.97,
       "poloski": 368000,
       "viewers": 3478,
       "hours": 198,
-      "rate": 2.97,
-      "perHour": 10318.04,
+      "rate": 2.98,
+      "perHour": 10360.6,
       "games": [
         {
           "title": "Prince of Persia: The Two Thrones",
@@ -617,6 +622,11 @@
           "title": "Getting Over It with Bennett Foddy",
           "auction": 40093,
           "poloski": 5500
+        },
+        {
+          "title": "100 Romantic Cats",
+          "auction": 8427,
+          "poloski": 0
         }
       ],
       "dropped": 0,
@@ -629,13 +639,13 @@
     },
     {
       "name": "nenormova",
-      "total": 1985403.77,
+      "total": 2007903.77,
       "auction": 1438403.77,
-      "poloski": 547000,
+      "poloski": 569500,
       "viewers": 2127,
       "hours": 202.7,
-      "rate": 4.6,
-      "perHour": 9794.79,
+      "rate": 4.66,
+      "perHour": 9905.79,
       "games": [
         {
           "title": "Cyberpunk 2077",
@@ -710,7 +720,7 @@
         {
           "title": "Fallout: New Vegas",
           "auction": 95746.25,
-          "poloski": 0
+          "poloski": 22500
         }
       ],
       "dropped": 204221.06,
@@ -925,7 +935,7 @@
           "poloski": 0
         },
         {
-          "title": "The Elder Scrolls IV: Oblivion Remastered",
+          "title": "Buckshot Roulette",
           "auction": 29892,
           "poloski": 0
         }
@@ -942,13 +952,13 @@
     },
     {
       "name": "Dunduk",
-      "total": 1285948.94,
+      "total": 1303448.94,
       "auction": 983948.95,
-      "poloski": 302000,
+      "poloski": 319500,
       "viewers": 4099,
       "hours": 184.5,
-      "rate": 1.7,
-      "perHour": 6969.91,
+      "rate": 1.72,
+      "perHour": 7064.76,
       "games": [
         {
           "title": "Level Devil",
@@ -1061,9 +1071,9 @@
           "poloski": 0
         },
         {
-          "title": "Alien Shooter",
+          "title": "Alien Shooter‪",
           "auction": 6331,
-          "poloski": 0
+          "poloski": 17500
         }
       ],
       "dropped": 64948,
@@ -1173,13 +1183,13 @@
     },
     {
       "name": "Charmy_Games",
-      "total": 1172631.78,
-      "auction": 914631.78,
+      "total": 1180789.78,
+      "auction": 922789.78,
       "poloski": 258000,
       "viewers": 928,
       "hours": 171.4,
-      "rate": 7.37,
-      "perHour": 6841.49,
+      "rate": 7.42,
+      "perHour": 6889.09,
       "games": [
         {
           "title": "How to Fish",
@@ -1280,6 +1290,11 @@
           "title": "Streets of Rage 4",
           "auction": 11846,
           "poloski": 0
+        },
+        {
+          "title": "DuckTales 2",
+          "auction": 8158,
+          "poloski": 0
         }
       ],
       "dropped": 43406,
@@ -1287,20 +1302,20 @@
         "XCOM: Chimera Squad"
       ],
       "rankTotal": 11,
-      "rankAuction": 11,
+      "rankAuction": 10,
       "rankPoloski": 11,
       "file": "10-Charmy_Games",
       "rankViewers": 14
     },
     {
       "name": "Lasqa",
-      "total": 1113832.82,
+      "total": 1134832.82,
       "auction": 919332.82,
-      "poloski": 194500,
+      "poloski": 215500,
       "viewers": 1894,
       "hours": 190.8,
-      "rate": 3.08,
-      "perHour": 5837.7,
+      "rate": 3.14,
+      "perHour": 5947.76,
       "games": [
         {
           "title": "Silent Hill 4: The Room",
@@ -1415,7 +1430,7 @@
         {
           "title": "Леди Баг и Супер-кот",
           "auction": 16478,
-          "poloski": 0
+          "poloski": 21000
         }
       ],
       "dropped": 53849,
@@ -1423,8 +1438,8 @@
         "Ninja Gaiden 2 Black"
       ],
       "rankTotal": 12,
-      "rankAuction": 10,
-      "rankPoloski": 14,
+      "rankAuction": 11,
+      "rankPoloski": 13,
       "file": "15-Lasqa",
       "rankViewers": 11
     },
@@ -1664,19 +1679,19 @@
       "droppedGames": [],
       "rankTotal": 14,
       "rankAuction": 14,
-      "rankPoloski": 13,
+      "rankPoloski": 14,
       "file": "07-Arrowwoods",
       "rankViewers": 7
     },
     {
       "name": "ViktorZu",
-      "total": 770576.68,
+      "total": 787076.68,
       "auction": 645576.71,
-      "poloski": 125000,
+      "poloski": 141500,
       "viewers": 900,
       "hours": 183.6,
-      "rate": 4.66,
-      "perHour": 4197.04,
+      "rate": 4.76,
+      "perHour": 4286.91,
       "games": [
         {
           "title": "Inscryption",
@@ -1746,7 +1761,7 @@
         {
           "title": "100 New Year Cats",
           "auction": 62822.7,
-          "poloski": 0
+          "poloski": 16500
         }
       ],
       "dropped": 51229.51,
@@ -1761,10 +1776,10 @@
     }
   ],
   "totals": {
-    "totalAll": 29495144.5,
-    "auctionAll": 21582644.58,
-    "poloskiAll": 7912500,
-    "mean": 1966342.97,
+    "totalAll": 29631527.62,
+    "auctionAll": 21632027.7,
+    "poloskiAll": 7999500,
+    "mean": 1975435.17,
     "median": 1522669.21
   },
   "snap": {

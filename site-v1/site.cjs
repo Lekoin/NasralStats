@@ -128,7 +128,7 @@ async function main() {
   const snapLabel = today.getDate() + " " + MONTHS[today.getMonth()];
 
   // Аукционы по часам (из аукционы - аукционы.csv), без 30.11 19:00
-  const gameKey = (w, g) => String(w).trim().toLowerCase() + "|" + String(g).replace(/[\u200b\u200c\u200d\u200e\u200f\ufeff\u00a0]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  const gameKey = (w, g) => String(w).trim().toLowerCase() + "|" + String(g).replace(/[\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2060\u2066\u2067\u2068\u2069\ufeff\u00a0]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
   const sumByGame = new Map();
   for (const per of PEOPLE) for (const gm of (per.games || [])) {
     const k = gameKey(per.name, gm.title);
