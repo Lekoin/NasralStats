@@ -247,13 +247,13 @@
     },
     {
       "name": "GLADVALAKAS",
-      "total": 3104322.6,
+      "total": 3117822.6,
       "auction": 2261822.6,
-      "poloski": 842500,
+      "poloski": 856000,
       "viewers": 4801,
       "hours": 191.8,
-      "rate": 3.37,
-      "perHour": 16185.21,
+      "rate": 3.39,
+      "perHour": 16255.59,
       "games": [
         {
           "title": "XCOM: Enemy Unknown",
@@ -336,9 +336,9 @@
           "poloski": 4000
         },
         {
-          "title": "The Witness",
+          "title": "The Witness‪",
           "auction": 67033.61,
-          "poloski": 0
+          "poloski": 13500
         }
       ],
       "dropped": 0,
@@ -515,13 +515,13 @@
     },
     {
       "name": "KarmikKoala",
-      "total": 2051398.97,
+      "total": 2056898.97,
       "auction": 1683398.97,
-      "poloski": 368000,
+      "poloski": 373500,
       "viewers": 3478,
       "hours": 198,
-      "rate": 2.98,
-      "perHour": 10360.6,
+      "rate": 2.99,
+      "perHour": 10388.38,
       "games": [
         {
           "title": "Prince of Persia: The Two Thrones",
@@ -626,7 +626,7 @@
         {
           "title": "100 Romantic Cats",
           "auction": 8427,
-          "poloski": 0
+          "poloski": 5500
         }
       ],
       "dropped": 0,
@@ -1088,13 +1088,13 @@
     },
     {
       "name": "OZON689GAMES3",
-      "total": 1251065.52,
+      "total": 1261565.52,
       "auction": 815565.52,
-      "poloski": 435500,
+      "poloski": 446000,
       "viewers": 1393,
       "hours": 133,
-      "rate": 6.75,
-      "perHour": 9406.51,
+      "rate": 6.81,
+      "perHour": 9485.46,
       "games": [
         {
           "title": "Postal 2",
@@ -1164,7 +1164,7 @@
         {
           "title": "Undertale",
           "auction": 28846.15,
-          "poloski": 23000
+          "poloski": 33500
         }
       ],
       "dropped": 291020.92,
@@ -1187,9 +1187,9 @@
       "auction": 922789.78,
       "poloski": 258000,
       "viewers": 928,
-      "hours": 171.4,
-      "rate": 7.42,
-      "perHour": 6889.09,
+      "hours": 179,
+      "rate": 7.11,
+      "perHour": 6596.59,
       "games": [
         {
           "title": "How to Fish",
@@ -1776,10 +1776,10 @@
     }
   ],
   "totals": {
-    "totalAll": 29631527.62,
+    "totalAll": 29661027.62,
     "auctionAll": 21632027.7,
-    "poloskiAll": 7999500,
-    "mean": 1975435.17,
+    "poloskiAll": 8029000,
+    "mean": 1977401.84,
     "median": 1522669.21
   },
   "snap": {
