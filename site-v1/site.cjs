@@ -130,13 +130,27 @@ async function main() {
   // Аукционы по часам (из аукционы - аукционы.csv), без 30.11 19:00
   const gameKey = (w, g) => String(w).trim().toLowerCase() + "|" + String(g).replace(/[\u200b\u200c\u200d\u200e\u200f\ufeff\u00a0]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
   const sumByGame = new Map();
-  for (const per of PEOPLE) for (const gm of (per.games || [])) sumByGame.set(gameKey(per.name, gm.title), gm.auction);
+  for (const per of PEOPLE) for (const gm of (per.games || [])) {
+    const k = gameKey(per.name, gm.title);
+    if (!sumByGame.has(k)) sumByGame.set(k, []);
+    sumByGame.get(k).push(gm.auction);
+  }
+  let sumCursor = new Map();
+  function resetSumCursor() {
+    sumCursor = new Map();
+    for (const [k, arr] of sumByGame) sumCursor.set(k, arr.slice());
+  }
   function auctionSum(r) {
     const k = gameKey(r[0], r[1]);
-    if (sumByGame.has(k)) return sumByGame.get(k);
-    return Math.round((Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0) * 100) / 100;
+    const arr = sumCursor.get(k);
+    const fallback = Math.round((Number(String(r[2]).replace(/\s/g, "").replace(",", ".")) || 0) * 100) / 100;
+    if (!arr || !arr.length) return fallback;
+    let i = arr.findIndex((v) => Math.abs(v - fallback) < 0.005);
+    if (i < 0) i = 0;
+    return arr.splice(i, 1)[0];
   }
   function computeHours() {
+    resetSumCursor();
     const p = path.join(SITE, "..", "аукционы - аукционы.csv");
     if (!fs.existsSync(p)) return [];
     const txt = fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
@@ -164,6 +178,7 @@ async function main() {
 
   // Донаты по датам (включая 30.11)
   function computeDays() {
+    resetSumCursor();
     const p = path.join(SITE, "..", "аукционы - аукционы.csv");
     if (!fs.existsSync(p)) return [];
     const txt = fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
@@ -190,6 +205,7 @@ async function main() {
 
   // Полный список аукционов с датой/временем для страницы рейтинга
   function computeAuctions() {
+    resetSumCursor();
     const p = path.join(SITE, "..", "аукционы - аукционы.csv");
     if (!fs.existsSync(p)) return [];
     const txt = fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");

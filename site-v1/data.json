@@ -2,13 +2,13 @@
   "PEOPLE": [
     {
       "name": "Dawgonosik",
-      "total": 4479040.14,
-      "auction": 2741040.16,
-      "poloski": 1738000,
+      "total": 4588853.67,
+      "auction": 2847853.69,
+      "poloski": 1741000,
       "viewers": 5535,
       "hours": 162.5,
-      "rate": 4.98,
-      "perHour": 27563.32,
+      "rate": 5.1,
+      "perHour": 28239.1,
       "games": [
         {
           "title": "The Mercury Man",
@@ -99,6 +99,11 @@
           "title": "Minecraft",
           "auction": 143508.71,
           "poloski": 18000
+        },
+        {
+          "title": "100 New Year Cats",
+          "auction": 106813.53,
+          "poloski": 3000
         },
         {
           "title": "The Elder Scrolls IV: Oblivion",
@@ -1756,10 +1761,10 @@
     }
   ],
   "totals": {
-    "totalAll": 29385330.97,
-    "auctionAll": 21475831.05,
-    "poloskiAll": 7909500,
-    "mean": 1959022.06,
+    "totalAll": 29495144.5,
+    "auctionAll": 21582644.58,
+    "poloskiAll": 7912500,
+    "mean": 1966342.97,
     "median": 1522669.21
   },
   "snap": {
